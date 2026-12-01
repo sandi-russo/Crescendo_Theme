@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/recapiti",
+  "title": "Recapiti",
+  "category": "design",
+  "icon": "email-alt",
+  "description": "Scheda con email, indirizzo e social presi da Crescendo → Dati associazione.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": "Recapiti"
+    },
+    "testo": {
+      "type": "string",
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "default": ""
+    },
+    "indirizzo": {
+      "type": "string",
+      "default": ""
+    },
+    "social": {
+      "type": "boolean",
+      "default": true
+    },
+    "sfondo": {
+      "type": "string",
+      "default": "pure-white"
+    },
+    "mostraIndirizzo": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

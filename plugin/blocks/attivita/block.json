@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/attivita",
+  "title": "Attività",
+  "category": "design",
+  "icon": "grid-view",
+  "description": "Griglia di attività con nome, descrizione e orario/luogo.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": { "type": "string", "default": "" },
+    "items": { "type": "array", "default": [], "items": { "type": "object" } }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "full" ],
+    "spacing": { "padding": true, "margin": true }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/testata",
+  "title": "Testata pagina",
+  "category": "design",
+  "icon": "align-wide",
+  "description": "Banda gialla con il titolo della pagina o dell'archivio.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "descrizione": {
+      "type": "string",
+      "default": ""
+    },
+    "level": {
+      "type": "string",
+      "default": "h1"
+    },
+    "background": {
+      "type": "string",
+      "default": "event-navy"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "off-white"
+    },
+    "categoria": {
+      "type": "string",
+      "default": ""
+    },
+    "data": {
+      "type": "string",
+      "default": ""
+    },
+    "luogo": {
+      "type": "string",
+      "default": ""
+    },
+    "prezzo": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaTesto": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "autoEdizione": {
+      "type": "boolean",
+      "default": true
+    },
+    "editoriale": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

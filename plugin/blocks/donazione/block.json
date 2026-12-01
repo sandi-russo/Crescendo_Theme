@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/donazione",
+  "title": "Donazione",
+  "category": "design",
+  "icon": "heart",
+  "description": "Modulo di donazione con importi, dati del donatore e pagamento sicuro.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "importi": { "type": "string", "default": "5,10,20,50" },
+    "importoDefault": { "type": "string", "default": "20" },
+    "importoLibero": { "type": "boolean", "default": true },
+    "nota": { "type": "string", "default": "Pagamento sicuro. Non conserviamo i dati della carta." }
+  },
+  "supports": {
+    "html": false,
+    "spacing": { "padding": true, "margin": true }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/link-partner",
+  "title": "Link partnership",
+  "category": "design",
+  "icon": "admin-links",
+  "description": "Pulsante verso il sito del partner, preso dal link della partnership.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "testo": {
+      "type": "string",
+      "default": "Visita il sito"
+    },
+    "testoVuoto": {
+      "type": "string",
+      "default": "Link non ancora inserito"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

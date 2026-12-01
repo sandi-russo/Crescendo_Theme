@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/team",
+  "title": "Team",
+  "category": "design",
+  "icon": "groups",
+  "description": "Le schede dei membri: foto o iniziali, nome, ruolo e social. La pagina Team mostra sempre tutti.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": "Il team"
+    },
+    "descrizione": {
+      "type": "string",
+      "default": ""
+    },
+    "numero": {
+      "type": "number",
+      "default": 4
+    },
+    "selezione": {
+      "type": "string",
+      "default": "automatica"
+    },
+    "sfondo": {
+      "type": "string",
+      "default": "off-white"
+    },
+    "titoloColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "titoloSize": {
+      "type": "string",
+      "default": "x-large"
+    },
+    "testoColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "testoSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "social": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

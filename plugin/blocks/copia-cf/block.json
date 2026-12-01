@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/copia-cf",
+  "title": "Codice fiscale con copia",
+  "category": "design",
+  "icon": "clipboard",
+  "description": "Mostra il codice fiscale dell’associazione e un pulsante per copiarlo.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "label": { "type": "string", "default": "Codice fiscale" },
+    "button": { "type": "string", "default": "Copia CF" }
+  },
+  "supports": {
+    "html": false,
+    "spacing": { "padding": true, "margin": true }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

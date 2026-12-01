@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/modulo",
+  "title": "Modulo iscrizione",
+  "category": "design",
+  "icon": "feedback",
+  "description": "Mostra un modulo creato in Moduli, con i campi configurati in bacheca.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "id": { "type": "number", "default": 0 }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ],
+    "spacing": { "padding": true, "margin": true }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

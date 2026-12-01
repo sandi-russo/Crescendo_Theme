@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/hero",
+  "title": "Hero",
+  "category": "design",
+  "icon": "cover-image",
+  "description": "Prima schermata con video o immagine a tutta pagina, velo regolabile e contenuto centrale.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "mediaType": {
+      "type": "string",
+      "default": "video"
+    },
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "overlay": {
+      "type": "number",
+      "default": 60
+    },
+    "fullHeight": {
+      "type": "boolean",
+      "default": true
+    },
+    "contentPosition": {
+      "type": "string",
+      "default": "center center"
+    },
+    "titleGap": {
+      "type": "number",
+      "default": 12
+    },
+    "ctaTesto": {
+      "type": "string",
+      "default": "Scopri i prossimi eventi"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "color": {
+      "text": true,
+      "background": false
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "fontFamily": true,
+      "fontWeight": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

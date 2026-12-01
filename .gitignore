@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Pacchetti
+*.zip
+*.tar.gz
+
+# Dipendenze (non ce ne sono, ma meglio essere espliciti)
+node_modules/
+vendor/
+
+# Log e temporanei
+*.log
+*.bak

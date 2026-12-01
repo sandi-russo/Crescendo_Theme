@@ -1,0 +1,143 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/incubatore",
+  "title": "Incubatore",
+  "category": "design",
+  "icon": "grid-view",
+  "description": "Testo di presentazione e mosaico di foto.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "titleColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "titleSize": {
+      "type": "string",
+      "default": "x-large"
+    },
+    "titleAlign": {
+      "type": "string",
+      "default": "left"
+    },
+    "titleLineHeight": {
+      "type": "string",
+      "default": "1.1"
+    },
+    "titleIndent": {
+      "type": "number",
+      "default": 0
+    },
+    "textColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "textSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "textAlign": {
+      "type": "string",
+      "default": "left"
+    },
+    "textLineHeight": {
+      "type": "string",
+      "default": "1.6"
+    },
+    "textIndent": {
+      "type": "number",
+      "default": 0
+    },
+    "count": {
+      "type": "string",
+      "default": "3"
+    },
+    "ratio": {
+      "type": "string",
+      "default": "16/9"
+    },
+    "columns": {
+      "type": "string",
+      "default": "3"
+    },
+    "gap": {
+      "type": "string",
+      "default": "20"
+    },
+    "radius": {
+      "type": "string",
+      "default": "large"
+    },
+    "image1Id": {
+      "type": "number",
+      "default": 0
+    },
+    "image1Url": {
+      "type": "string",
+      "default": ""
+    },
+    "image2Id": {
+      "type": "number",
+      "default": 0
+    },
+    "image2Url": {
+      "type": "string",
+      "default": ""
+    },
+    "image3Id": {
+      "type": "number",
+      "default": 0
+    },
+    "image3Url": {
+      "type": "string",
+      "default": ""
+    },
+    "image4Id": {
+      "type": "number",
+      "default": 0
+    },
+    "image4Url": {
+      "type": "string",
+      "default": ""
+    },
+    "layout": {
+      "type": "string",
+      "default": "tre"
+    },
+    "mosaicHeight": {
+      "type": "number",
+      "default": 420
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "blockGap": true
+    },
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "__experimentalBorder": {
+      "radius": true,
+      "color": true,
+      "width": true,
+      "style": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

@@ -1,0 +1,93 @@
+.crescendo-evento-panel .components-base-control {
+    margin-bottom: 16px;
+}
+
+.crescendo-evento-panel .components-base-control:last-child {
+    margin-bottom: 0;
+}
+
+/* Galleria evento: anteprime compatte, riordino e rimozione. */
+.crescendo-galleria-panel__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 4px 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.crescendo-galleria-panel__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.crescendo-galleria-panel__thumb {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #f6f7f7;
+    color: #787c82;
+}
+
+.crescendo-galleria-panel__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.crescendo-galleria-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    min-width: 0;
+}
+
+.crescendo-galleria-panel__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Video tutorial nel pannello evento. */
+.crescendo-galleria-panel__thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.crescendo-video-panel__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Campi dei video tutorial nel pannello evento. */
+.crescendo-video-panel__fields {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.crescendo-video-panel__fields .components-base-control,
+.crescendo-video-panel__fields .components-base-control__field {
+    margin-bottom: 0;
+}

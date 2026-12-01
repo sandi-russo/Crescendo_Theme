@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/indice-eventi",
+  "title": "Indice eventi",
+  "category": "design",
+  "icon": "calendar-alt",
+  "description": "Elenco di eventi con immagine, data, titolo e luogo. Può scorrere come carosello.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "stato": {
+      "type": "string",
+      "default": "prossimi"
+    },
+    "perPage": {
+      "type": "number",
+      "default": 6
+    },
+    "area": {
+      "type": "string",
+      "default": ""
+    },
+    "formato": {
+      "type": "string",
+      "default": "carosello"
+    },
+    "prioritaEvidenza": {
+      "type": "boolean",
+      "default": true
+    },
+    "titolo": {
+      "type": "string",
+      "default": ""
+    },
+    "titoloColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "titoloSize": {
+      "type": "string",
+      "default": "x-large"
+    },
+    "titoloAlign": {
+      "type": "string",
+      "default": "left"
+    },
+    "sfondo": {
+      "type": "string",
+      "default": ""
+    },
+    "frecce": {
+      "type": "boolean",
+      "default": false
+    },
+    "cards": {
+      "type": "number",
+      "default": 3
+    },
+    "descrizione": {
+      "type": "string",
+      "default": ""
+    },
+    "descrizioneColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "descrizioneSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "filtri": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

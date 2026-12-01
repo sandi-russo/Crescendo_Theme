@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/chiusura",
+  "title": "Chiusura con invito",
+  "category": "design",
+  "icon": "megaphone",
+  "description": "Riquadro finale con titolo, promemoria e pulsante.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": ""
+    },
+    "testo": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaTesto": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "moduloId": {
+      "type": "number",
+      "default": 0
+    },
+    "mostraCta": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

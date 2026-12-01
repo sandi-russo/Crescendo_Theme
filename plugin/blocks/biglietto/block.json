@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/biglietto",
+  "title": "Biglietto 5×1000",
+  "category": "design",
+  "icon": "tickets-alt",
+  "description": "La card del 5×1000: tagliando, titolo, codice fiscale con copia e nota.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "etichetta": {
+      "type": "string",
+      "default": "Il tuo"
+    },
+    "numero": {
+      "type": "string",
+      "default": "1000"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": ""
+    },
+    "titolo": {
+      "type": "string",
+      "default": "Dona il tuo 5×1000"
+    },
+    "testo": {
+      "type": "string",
+      "default": ""
+    },
+    "nota": {
+      "type": "string",
+      "default": ""
+    },
+    "mostraImpatto": {
+      "type": "boolean",
+      "default": false
+    },
+    "impatto1Importo": {
+      "type": "string",
+      "default": "10 €"
+    },
+    "impatto1Testo": {
+      "type": "string",
+      "default": "Copri i materiali didattici per un partecipante ai laboratori creativi."
+    },
+    "impatto2Importo": {
+      "type": "string",
+      "default": "20 €"
+    },
+    "impatto2Testo": {
+      "type": "string",
+      "default": "Contribuisci all’organizzazione di un evento gratuito aperto alla città."
+    },
+    "impatto3Importo": {
+      "type": "string",
+      "default": "50 €"
+    },
+    "impatto3Testo": {
+      "type": "string",
+      "default": "Sostieni la produzione audio-video di una nuova puntata di On Board."
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

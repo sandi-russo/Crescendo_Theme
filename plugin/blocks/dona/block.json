@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/dona",
+  "title": "Dona il tuo 5x1000",
+  "category": "design",
+  "icon": "heart",
+  "description": "Hero per il 5x1000: logo, invito alla donazione, intestatario e codice fiscale.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "Crescendo APS" },
+    "title": { "type": "string", "default": "Dona il tuo" },
+    "note": { "type": "string", "default": "Grazie per essere al nostro fianco" },
+    "background": { "type": "string", "default": "crimson-red" },
+    "textColor": { "type": "string", "default": "off-white" },
+    "titleColor": { "type": "string", "default": "off-white" }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "full" ],
+    "spacing": { "padding": true, "margin": true }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

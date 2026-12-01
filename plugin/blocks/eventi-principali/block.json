@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/eventi-principali",
+  "title": "Eventi principali",
+  "category": "design",
+  "icon": "star-filled",
+  "description": "Griglia di eventi scelti a mano: ogni card porta alla pagina madre.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": ""
+    },
+    "descrizione": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "formato": {
+      "type": "string",
+      "default": "carosello"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

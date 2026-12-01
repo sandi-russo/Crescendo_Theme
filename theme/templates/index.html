@@ -1,0 +1,51 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main id="contenuto" class="wp-block-group">
+	<!-- wp:crescendo/testata /-->
+
+	<!-- wp:group {"className":"crescendo-pagina__testo","layout":{"type":"default"}} -->
+	<div class="wp-block-group crescendo-pagina__testo">
+		<!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"layout":{"type":"default"}} -->
+		<div class="wp-block-query">
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","sizeSlug":"large"} /-->
+
+				<!-- wp:post-title {"isLink":true,"level":2} /-->
+
+				<!-- wp:post-date /-->
+
+				<!-- wp:post-excerpt {"moreText":"Leggi"} /-->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph -->
+				<p>Non ci sono ancora articoli. Nel frattempo puoi guardare gli eventi in programma o ascoltare le puntate del podcast.</p>
+				<!-- /wp:paragraph -->
+
+				<!-- wp:buttons {"className":"crescendo-azioni"} -->
+				<div class="wp-block-buttons crescendo-azioni"><!-- wp:button -->
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/eventi/">Guarda gli eventi</a></div>
+				<!-- /wp:button -->
+
+				<!-- wp:button {"className":"crescendo-btn--line"} -->
+				<div class="wp-block-button crescendo-btn--line"><a class="wp-block-button__link wp-element-button" href="/podcast/">Ascolta il podcast</a></div>
+				<!-- /wp:button --></div>
+				<!-- /wp:buttons -->
+			<!-- /wp:query-no-results -->
+
+			<!-- wp:query-pagination {"paginationArrow":"chevron","layout":{"type":"flex","justifyContent":"space-between"}} -->
+				<!-- wp:query-pagination-previous /-->
+
+				<!-- wp:query-pagination-numbers /-->
+
+				<!-- wp:query-pagination-next /-->
+			<!-- /wp:query-pagination -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

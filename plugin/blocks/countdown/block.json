@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/countdown",
+  "title": "Countdown",
+  "category": "design",
+  "icon": "clock",
+  "description": "Conto alla rovescia verso una data e ora.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "target": { "type": "string", "default": "" },
+    "label": { "type": "string", "default": "Manca" },
+    "finished": { "type": "string", "default": "L'evento è iniziato" }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "full" ],
+    "spacing": { "padding": true, "margin": true }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

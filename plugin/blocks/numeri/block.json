@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/numeri",
+  "title": "Banner numeri",
+  "category": "design",
+  "icon": "chart-bar",
+  "description": "Banda con un titolo e fino a quattro numeri con etichetta.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "titleColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "titleSize": {
+      "type": "string",
+      "default": "x-large"
+    },
+    "titleAlign": {
+      "type": "string",
+      "default": "center"
+    },
+    "background": {
+      "type": "string",
+      "default": "soft-peach"
+    },
+    "numberColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "numberSize": {
+      "type": "string",
+      "default": "data"
+    },
+    "labelColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "labelSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "value1": {
+      "type": "string",
+      "default": ""
+    },
+    "label1": {
+      "type": "string",
+      "default": ""
+    },
+    "value2": {
+      "type": "string",
+      "default": ""
+    },
+    "label2": {
+      "type": "string",
+      "default": ""
+    },
+    "value3": {
+      "type": "string",
+      "default": ""
+    },
+    "label3": {
+      "type": "string",
+      "default": ""
+    },
+    "columns": {
+      "type": "string",
+      "default": "3"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "blockGap": true
+    },
+    "color": {
+      "background": false,
+      "text": false
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

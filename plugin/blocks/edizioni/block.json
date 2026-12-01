@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/edizioni",
+  "title": "Edizioni precedenti",
+  "category": "design",
+  "icon": "images-alt",
+  "description": "Elenco delle edizioni passate con foto, anno e dati.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": "Altre edizioni"
+    },
+    "intro": {
+      "type": "string",
+      "default": ""
+    },
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object"
+      }
+    },
+    "auto": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

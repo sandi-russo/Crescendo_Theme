@@ -1,0 +1,107 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/onboard",
+  "title": "OnBoard",
+  "category": "design",
+  "icon": "microphone",
+  "description": "Sezione podcast: titolo, descrizione e l'ultima puntata, senza immagini.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "On Board"
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "lines": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "spotifyUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "youtubeUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "autoEpisode": {
+      "type": "boolean",
+      "default": true
+    },
+    "episodeNumber": {
+      "type": "string",
+      "default": ""
+    },
+    "episodeTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "episodeUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "episodeMeta": {
+      "type": "string",
+      "default": ""
+    },
+    "episodeDesc": {
+      "type": "string",
+      "default": ""
+    },
+    "background": {
+      "type": "string",
+      "default": "podcast-black"
+    },
+    "titleColor": {
+      "type": "string",
+      "default": "podcast-orange"
+    },
+    "titleSize": {
+      "type": "string",
+      "default": "x-large"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "podcast-orange"
+    },
+    "bodyColor": {
+      "type": "string",
+      "default": "off-white"
+    },
+    "textSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "spotifyCta": {
+      "type": "string",
+      "default": "Ascolta su Spotify"
+    },
+    "youtubeCta": {
+      "type": "string",
+      "default": "Guarda su YouTube"
+    },
+    "episodeCover": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

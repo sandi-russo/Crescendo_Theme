@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/aree",
+  "title": "Aree d'intervento",
+  "category": "design",
+  "icon": "list-view",
+  "description": "Elenco di aree con emoji, numero, nome e descrizione, separate da filetti.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "titleColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "titleSize": {
+      "type": "string",
+      "default": "x-large"
+    },
+    "titleAlign": {
+      "type": "string",
+      "default": "left"
+    },
+    "background": {
+      "type": "string",
+      "default": "off-white"
+    },
+    "indexColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "indexSize": {
+      "type": "string",
+      "default": "large-plus"
+    },
+    "nameColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "nameSize": {
+      "type": "string",
+      "default": "large"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "textSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "textAlign": {
+      "type": "string",
+      "default": "left"
+    },
+    "items": {
+      "type": "array",
+      "default": []
+    },
+    "intro": {
+      "type": "string",
+      "default": ""
+    },
+    "introColor": {
+      "type": "string",
+      "default": "ink-black"
+    },
+    "introSize": {
+      "type": "string",
+      "default": "medium"
+    },
+    "introAlign": {
+      "type": "string",
+      "default": "left"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "blockGap": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

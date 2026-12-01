@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/indice-podcast",
+  "title": "Indice podcast",
+  "category": "design",
+  "icon": "microphone",
+  "description": "Elenco automatico delle puntate, letto dal canale YouTube.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": "On Board — Gli episodi"
+    },
+    "perPage": {
+      "type": "number",
+      "default": 24
+    },
+    "youtubeCta": {
+      "type": "string",
+      "default": "Guarda su YouTube"
+    },
+    "spotifyTesto": {
+      "type": "string",
+      "default": "On Board è anche su Spotify."
+    },
+    "spotifyCta": {
+      "type": "string",
+      "default": "Ascolta su Spotify"
+    },
+    "introTesto": {
+      "type": "string",
+      "default": "On Board è il podcast di Crescendo: interviste lunghe e registrate dal vivo con chi sta cambiando la Sicilia. Ogni puntata entra in un mestiere, in un’idea o in un progetto nato qui, tra chi resta, chi parte e chi sceglie di tornare. Davanti al microfono si siedono ospiti che raccontano il loro lavoro senza filtri; dietro ci sono i volontari dell’associazione, che curano le domande e il dietro le quinte."
+    },
+    "statUnoTesto": {
+      "type": "string",
+      "default": "Puntate pubblicate"
+    },
+    "statDueNumero": {
+      "type": "string",
+      "default": "Ogni mese"
+    },
+    "statDueTesto": {
+      "type": "string",
+      "default": "Nuovi episodi"
+    },
+    "cardEyebrow": {
+      "type": "string",
+      "default": "On Board in numeri"
+    },
+    "featuredLabel": {
+      "type": "string",
+      "default": "Episodio in primo piano"
+    },
+    "cardYoutubeCta": {
+      "type": "string",
+      "default": "Canale YouTube"
+    },
+    "cardSpotifyCta": {
+      "type": "string",
+      "default": "Seguici su Spotify"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

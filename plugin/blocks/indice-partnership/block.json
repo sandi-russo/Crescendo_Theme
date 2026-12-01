@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/indice-partnership",
+  "title": "Indice partnership",
+  "category": "design",
+  "icon": "groups",
+  "description": "Elenco delle partnership con immagine, titolo e descrizione.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "titolo": {
+      "type": "string",
+      "default": ""
+    },
+    "descrizione": {
+      "type": "string",
+      "default": ""
+    },
+    "perPage": {
+      "type": "number",
+      "default": 9
+    },
+    "cards": {
+      "type": "number",
+      "default": 3
+    },
+    "formato": {
+      "type": "string",
+      "default": "griglia"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}
