@@ -7,6 +7,26 @@
 	var useState = element.useState;
 
 	/**
+	 * Nome e indirizzo del modulo collegato, presi dall'evento.
+	 */
+	function titoloModuloEvento( titoloEvento, occhiello ) {
+		var titolo = ( titoloEvento || '' ).trim();
+		var extra = ( occhiello || '' ).trim();
+
+		return extra ? titolo + ' - ' + extra : titolo;
+	}
+
+	function slugModuloEvento( titoloEvento, dataInizio ) {
+		var base = ( titoloEvento || '' ).trim().toLowerCase()
+			.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' )
+			.replace( /[^a-z0-9]+/g, '-' ).replace( /^-+|-+$/g, '' );
+		var data = ( dataInizio || '' ).trim();
+		var parti = /^(\d{4})-(\d{2})-(\d{2})/.exec( data );
+
+		return parti ? base + '-' + parti[ 1 ] + '-' + parti[ 2 ] + '-' + parti[ 3 ] : base;
+	}
+
+	/**
 	 * Foto della galleria: anteprime, riordino e rimozione.
 	 */
 	function GalleriaFoto( props ) {
@@ -752,7 +772,7 @@
 					{ label: __( 'Nessuno', 'crescendo' ), value: '0' },
 				].concat(
 					moduli.map( function ( modulo ) {
-						return { label: modulo.title, value: String( modulo.id ) };
+						return { label: modulo.etichetta || modulo.title, value: String( modulo.id ) };
 					} )
 				),
 				onChange: function ( value ) {
@@ -774,6 +794,41 @@
 					setMeta( next );
 				},
 			} ),
+			el(
+				components.Button,
+				{
+					variant: 'secondary',
+					onClick: function () {
+						var titoloEvento = ( window.wp.data.select( 'core/editor' ).getEditedPostAttribute( 'title' ) || '' ).trim();
+						var nomeModulo = titoloModuloEvento( titoloEvento, meta._crescendo_occhiello || '' );
+
+						if ( ! nomeModulo ) {
+							window.wp.data.dispatch( 'core/notices' ).createErrorNotice( __( 'Salva prima un titolo all’evento.', 'crescendo' ), { type: 'snackbar' } );
+							return;
+						}
+
+						return window.wp.apiFetch( {
+							path: '/wp/v2/modulo',
+							method: 'POST',
+							data: {
+								title: nomeModulo,
+								slug: slugModuloEvento( titoloEvento, dataInizio ),
+								status: 'draft',
+							},
+						} ).then( function ( creato ) {
+							setMeta( Object.assign( {}, meta, { _crescendo_modulo_id: creato.id } ) );
+
+							return window.wp.data.dispatch( 'core/editor' ).savePost().then( function () {
+								window.location.href = ( window.crescendoModuliAdmin || '' ) + '?post=' + creato.id + '&action=edit';
+							} );
+						} ).catch( function ( errore ) {
+							window.wp.data.dispatch( 'core/notices' ).createErrorNotice( errore.message || __( 'Creazione del modulo non riuscita.', 'crescendo' ), { type: 'snackbar' } );
+						} );
+					},
+				},
+				__( 'Crea modulo per questo evento', 'crescendo' )
+			),
+			el( 'p', { className: 'components-base-control__help' }, __( 'Il nuovo modulo prende titolo e indirizzo dall’evento e si apre in bozza.', 'crescendo' ) ),
 			selectedModulo && selectedModulo.status !== 'publish'
 				? el( 'p', { style: { color: '#d63638', marginTop: 0 } }, __( 'Il modulo selezionato non è pubblicato: il pulsante non comparirà.', 'crescendo' ) )
 				: null,

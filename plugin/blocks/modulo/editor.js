@@ -20,7 +20,7 @@
 				{ label: __( 'Modulo della pagina (automatico)', 'crescendo' ), value: '0' },
 			].concat(
 				moduli.map( function ( modulo ) {
-					return { label: modulo.title, value: String( modulo.id ) };
+					return { label: modulo.etichetta || modulo.title, value: String( modulo.id ) };
 				} )
 			);
 

@@ -265,12 +265,17 @@ function crescendo_moduli_editor_list(): array {
 
 	foreach ( $moduli as $modulo ) {
 		$impostazioni = crescendo_modulo_impostazioni( (int) $modulo->ID );
+		$evento_id    = function_exists( 'crescendo_modulo_evento_collegato' ) ? crescendo_modulo_evento_collegato( (int) $modulo->ID ) : 0;
+		$data         = $evento_id > 0 ? (string) get_post_meta( $evento_id, '_crescendo_data_inizio', true ) : '';
 
 		$out[] = array(
-			'id'     => (int) $modulo->ID,
-			'title'  => '' !== $modulo->post_title ? $modulo->post_title : __( '(senza titolo)', 'crescendo' ),
-			'status' => (string) $modulo->post_status,
-			'quota'  => (float) ( $impostazioni['quota'] ?? 0 ),
+			'id'        => (int) $modulo->ID,
+			'title'     => '' !== $modulo->post_title ? $modulo->post_title : __( '(senza titolo)', 'crescendo' ),
+			'status'    => (string) $modulo->post_status,
+			'quota'     => (float) ( $impostazioni['quota'] ?? 0 ),
+			'evento'    => $evento_id > 0 ? get_the_title( $evento_id ) : '',
+			'data'      => '' !== $data ? date_i18n( 'd/m/Y', (int) strtotime( $data ) ) : '',
+			'etichetta' => function_exists( 'crescendo_modulo_etichetta_selettore' ) ? crescendo_modulo_etichetta_selettore( (int) $modulo->ID ) : '',
 		);
 	}
 

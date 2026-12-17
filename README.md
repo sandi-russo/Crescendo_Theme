@@ -6,7 +6,7 @@ blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
 - Tema: **Crescendo Gutenberg** `0.8.4`
-- Plugin: **Crescendo Core** `0.9.4`
+- Plugin: **Crescendo Core** `0.9.5`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -169,7 +169,10 @@ citazioni. Contenuto largo **1200 px**.
   Cookie locali.
 - **Moduli** — si creano i moduli e si scelgono i campi; il blocco *Modulo
   iscrizione* li mostra. Nella lista dei moduli l'azione **Duplica** crea una
-  bozza con gli stessi campi e impostazioni.
+  bozza con gli stessi campi e impostazioni. Ogni modulo può essere collegato
+  a un evento dall'editor del modulo o dal pannello evento: al primo
+  collegamento prende titolo «Evento - Occhiello» e indirizzo
+  `/modulo/nome-evento-AAAA-MM-GG`.
 - **Team** — ruolo predefinito per chi non ha un ruolo scritto, e inserimento
   multiplo dei membri.
 - **Eventi** — il pulsante **Rialinea ora** dà il nome pulito all'edizione
@@ -198,6 +201,9 @@ citazioni. Contenuto largo **1200 px**.
 - **Slug delle edizioni**: il nome pulito è sempre della corrente; le passate
   prendono anno, mese e giorno finché il nome è unico. I suffissi numerici
   (-2, -3) non si usano.
+- **Moduli ed eventi**: il collegamento è a due vie (`_crescendo_modulo_id`
+  sull'evento, `_crescendo_modulo_evento_id` sul modulo). Nome e slug del
+  modulo vengono impostati una volta sola, poi restano modificabili a mano.
 
 ---
 
