@@ -29,6 +29,15 @@ if ( ! $crescendo_items ) {
 	return;
 }
 
+$crescendo_formatta = static function ( string $testo ): string {
+	// Sintassi tipo WhatsApp: *grassetto* e _corsivo_. **grassetto** funziona lo stesso.
+	$testo = preg_replace( '/\*\*([^*\n]+)\*\*/u', '<strong>$1</strong>', $testo ) ?? $testo;
+	$testo = preg_replace( '/(?<!\*)\*([^*\n]+)\*(?!\*)/u', '<strong>$1</strong>', $testo ) ?? $testo;
+	$testo = preg_replace( '/(?<![_\p{L}\p{N}])_([^_\n]+)_(?![_\p{L}\p{N}])/u', '<em>$1</em>', $testo ) ?? $testo;
+
+	return $testo;
+};
+
 $crescendo_classi = crescendo_larghezza_classe( $attributes, 'wp-block-group crescendo-faq has-' . $crescendo_sfondo . '-background-color has-background' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => $crescendo_classi ) ); ?>>
@@ -47,7 +56,7 @@ $crescendo_classi = crescendo_larghezza_classe( $attributes, 'wp-block-group cre
 			<?php foreach ( $crescendo_items as $crescendo_item ) : ?>
 				<?php
 				$crescendo_risposta = wp_kses(
-					(string) ( $crescendo_item['risposta'] ?? '' ),
+					$crescendo_formatta( (string) ( $crescendo_item['risposta'] ?? '' ) ),
 					array(
 						'strong' => array(),
 						'em'     => array(),

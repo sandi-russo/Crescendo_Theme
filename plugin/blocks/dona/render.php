@@ -68,7 +68,7 @@ $crescendo_section_style = sprintf(
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => crescendo_larghezza_classe( $attributes, 'wp-block-crescendo-dona crescendo-dona' ), 'style' => $crescendo_section_style ) ); ?>>
 	<div class="crescendo-dona__inner">
-		<div class="crescendo-dona__copy" style="<?php echo esc_attr( $crescendo_text_style ); ?>">
+		<div class="crescendo-dona__testo" style="<?php echo esc_attr( $crescendo_text_style ); ?>">
 			<?php if ( '' !== $crescendo_eyebrow ) : ?>
 				<p class="crescendo-dona__eyebrow"><?php echo esc_html( $crescendo_eyebrow ); ?></p>
 			<?php endif; ?>

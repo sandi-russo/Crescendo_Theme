@@ -5,8 +5,8 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.3`
-- Plugin: **Crescendo Core** `0.9.3`
+- Tema: **Crescendo Gutenberg** `0.8.4`
+- Plugin: **Crescendo Core** `0.9.4`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -111,7 +111,7 @@ Tutti nella categoria **Crescendo**.
 | Edizioni precedenti | Elenco delle edizioni passate con foto, anno e dati. |
 | Eventi principali | Griglia di eventi scelti a mano: ogni card porta alla pagina madre. |
 | Famiglia — descrizione fissa | La descrizione della famiglia dell'evento corrente. |
-| Domande frequenti | Elenco di domande e risposte, gestito dal pannello. Le risposte accettano grassetto e corsivo. |
+| Domande frequenti | Elenco di domande e risposte, gestito dal pannello. Le risposte accettano `*grassetto*` e `_corsivo_`. |
 | Piè di pagina | Footer navy con marchio, menu, contatti e dati dell'associazione. |
 | Foto evento (fila da 3) | Le foto dell'evento in una fila uniforme di tre card 4:3. |
 | Galleria a dissolvenza | Slider a tutta larghezza con dissolvenza tra le foto. |

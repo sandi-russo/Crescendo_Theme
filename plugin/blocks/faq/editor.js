@@ -103,10 +103,10 @@
 									components.BaseControl,
 									{
 										label: __( 'Risposta', 'crescendo' ),
-										help: __( 'Puoi usare il grassetto e il corsivo dalla barra che compare nel testo.', 'crescendo' ),
+										help: __( 'Scrivi *grassetto* e _corsivo_: si trasformano da soli. Va bene anche la barra sopra il testo.', 'crescendo' ),
 									},
 									el( RichText, {
-										placeholder: __( 'Testo che compare aprendo la domanda.', 'crescendo' ),
+										placeholder: __( 'Risposta. Es. Scrivici da *Contattaci*.', 'crescendo' ),
 										allowedFormats: [ 'core/bold', 'core/italic' ],
 										value: item.risposta || '',
 										onChange: function ( value ) { aggiorna( indice, 'risposta', value ); },
