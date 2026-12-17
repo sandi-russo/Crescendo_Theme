@@ -1406,7 +1406,37 @@ function crescendo_evento_anno( int $event_id ): string {
 		return date_i18n( 'Y', (int) strtotime( $data ) );
 	}
 
-	return (string) get_post_meta( $event_id, '_crescendo_anno', true );
+	$anno = (string) get_post_meta( $event_id, '_crescendo_anno', true );
+
+	if ( '' !== $anno ) {
+		return $anno;
+	}
+
+	// Vecchie edizioni senza data: l'anno è spesso nel titolo («Mimesi 2023»).
+	if ( preg_match( '/\b(?:19|20)\d{2}\b/', get_the_title( $event_id ), $m ) ) {
+		return $m[0];
+	}
+
+	// Ultima via d'uscita: l'anno di pubblicazione, pur di non lasciare
+	// un'edizione passata senza suffisso e rubare il nome pulito alla corrente.
+	return (string) get_the_date( 'Y', $event_id );
+}
+
+/**
+ * Un nome è già usato da un altro evento?
+ *
+ * @param string $slug      Nome da verificare.
+ * @param int    $event_id  Evento che si sta rinominando.
+ * @return bool
+ */
+function crescendo_slug_occupato( string $slug, int $event_id ): bool {
+	if ( '' === $slug ) {
+		return true;
+	}
+
+	$trovato = get_page_by_path( $slug, OBJECT, 'evento' );
+
+	return $trovato && (int) $trovato->ID !== $event_id;
 }
 
 /**
@@ -1512,64 +1542,94 @@ function crescendo_normalizza_slug_famiglia( int $term_id ): void {
 		$corrente = $eventi[0];
 	}
 
-	// Anni usati dalle edizioni non correnti: se un anno ha più edizioni
-	// si aggiunge il mese, così non tornano i suffissi -2, -3.
-	$anni = array();
+	$base_corrente = crescendo_evento_slug_base( (int) $corrente->ID );
 
+	// Nomi già presenti: due edizioni della famiglia non possono prenderne
+	// lo stesso, nemmeno per un attimo durante la rinomina.
+	$usati = array();
+
+	foreach ( $eventi as $evento ) {
+		if ( '' !== $evento->post_name ) {
+			$usati[ $evento->post_name ] = (int) $evento->ID;
+		}
+	}
+
+	$rinomina = static function ( WP_Post $evento, string $slug ) use ( &$usati ): void {
+		if ( '' === $slug || $slug === $evento->post_name || crescendo_slug_occupato( $slug, (int) $evento->ID ) ) {
+			return;
+		}
+
+		wp_update_post(
+			array(
+				'ID'        => $evento->ID,
+				'post_name' => $slug,
+			)
+		);
+
+		if ( '' !== $evento->post_name ) {
+			unset( $usati[ $evento->post_name ] );
+		}
+
+		$usati[ $slug ] = (int) $evento->ID;
+	};
+
+	// Le edizioni passate prendono sempre un suffisso: anno, poi mese e
+	// giorno se servono, infine un archivio con ID. Nessun -2, -3, -4.
 	foreach ( $eventi as $evento ) {
 		if ( (int) $evento->ID === (int) $corrente->ID ) {
 			continue;
 		}
 
-		$anno = crescendo_evento_anno( (int) $evento->ID );
-
-		if ( '' !== $anno ) {
-			$anni[ $anno ] = ( $anni[ $anno ] ?? 0 ) + 1;
-		}
-	}
-
-	$rinomina = static function ( WP_Post $evento, bool $is_corrente ) use ( $anni ): void {
 		$base = crescendo_evento_slug_base( (int) $evento->ID );
 
 		if ( '' === $base ) {
-			return;
+			continue;
 		}
 
-		if ( ! $is_corrente ) {
-			$anno = crescendo_evento_anno( (int) $evento->ID );
+		$anno      = crescendo_evento_anno( (int) $evento->ID );
+		$candidati = array();
 
-			if ( '' !== $anno && ! preg_match( '/-' . preg_quote( $anno, '/' ) . '$/', $base ) ) {
-				$base .= '-' . $anno;
+		if ( '' !== $anno ) {
+			if ( preg_match( '/-' . preg_quote( $anno, '/' ) . '$/', $base ) ) {
+				// Il titolo ha già l'anno («Mimesi 2024»): non raddoppiarlo.
+				$candidati[] = $base;
+			} else {
+				$candidati[] = $base . '-' . $anno;
+			}
 
-				if ( ( $anni[ $anno ] ?? 0 ) > 1 ) {
-					$data = (string) get_post_meta( (int) $evento->ID, '_crescendo_data_inizio', true );
+			$data = (string) get_post_meta( (int) $evento->ID, '_crescendo_data_inizio', true );
 
-					if ( preg_match( '/^\d{4}-(\d{2})-/', $data, $mese ) ) {
-						$base .= '-' . $mese[1];
-					}
-				}
+			if ( preg_match( '/^(\d{4})-(\d{2})-(\d{2})/', $data, $m ) ) {
+				// $m[1] è l'anno (già in $anno): mese e giorno sono $m[2], $m[3].
+				$candidati[] = $base . '-' . $anno . '-' . $m[2];
+				$candidati[] = $base . '-' . $anno . '-' . $m[2] . '-' . $m[3];
 			}
 		}
 
-		if ( $base !== $evento->post_name ) {
-			wp_update_post(
-				array(
-					'ID'        => $evento->ID,
-					'post_name' => $base,
-				)
-			);
-		}
-	};
+		$candidati[] = $base . '-archivio-' . (int) $evento->ID;
 
-	// Prima libera il nome pulito dalle vecchie edizioni, poi lo assegna
-	// all'edizione corrente.
-	foreach ( $eventi as $evento ) {
-		if ( (int) $evento->ID !== (int) $corrente->ID ) {
-			$rinomina( $evento, false );
+		foreach ( $candidati as $candidato ) {
+			if ( '' === $candidato || $candidato === $base_corrente ) {
+				continue;
+			}
+
+			if ( isset( $usati[ $candidato ] ) && (int) $usati[ $candidato ] !== (int) $evento->ID ) {
+				continue;
+			}
+
+			if ( crescendo_slug_occupato( $candidato, (int) $evento->ID ) ) {
+				continue;
+			}
+
+			$rinomina( $evento, $candidato );
+			break;
 		}
 	}
 
-	$rinomina( $corrente, true );
+	// Il nome pulito va all'edizione corrente, sempre per ultima.
+	if ( '' !== $base_corrente && ! crescendo_slug_occupato( $base_corrente, (int) $corrente->ID ) ) {
+		$rinomina( $corrente, $base_corrente );
+	}
 
 	$dentro = false;
 }
@@ -1617,26 +1677,64 @@ add_action(
 add_action(
 	'admin_init',
 	static function (): void {
-		if ( '1' === (string) get_option( 'crescendo_slug_edizioni' ) ) {
+		if ( '2' === (string) get_option( 'crescendo_slug_edizioni' ) ) {
 			return;
 		}
 
-		$famiglie = get_terms(
-			array(
-				'taxonomy'   => CRESCENDO_FAMIGLIA_TAX,
-				'hide_empty' => true,
-			)
-		);
+		crescendo_rialinea_slug_edizioni();
 
-		if ( ! is_wp_error( $famiglie ) ) {
-			foreach ( $famiglie as $famiglia ) {
-				crescendo_normalizza_slug_famiglia( (int) $famiglia->term_id );
-			}
-		}
-
-		update_option( 'crescendo_slug_edizioni', '1' );
+		update_option( 'crescendo_slug_edizioni', '2' );
 	},
 	20
+);
+
+/**
+ * Riallinea gli slug di tutte le famiglie.
+ *
+ * @return int Numero di famiglie trattate.
+ */
+function crescendo_rialinea_slug_edizioni(): int {
+	$famiglie = get_terms(
+		array(
+			'taxonomy'   => CRESCENDO_FAMIGLIA_TAX,
+			'hide_empty' => true,
+		)
+	);
+
+	if ( is_wp_error( $famiglie ) ) {
+		return 0;
+	}
+
+	foreach ( $famiglie as $famiglia ) {
+		crescendo_normalizza_slug_famiglia( (int) $famiglia->term_id );
+	}
+
+	return count( $famiglie );
+}
+
+/**
+ * Pulsante manuale in Crescendo → Dati associazione.
+ */
+add_action(
+	'admin_post_crescendo_rialinea_slug',
+	static function (): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Non hai il permesso di rialineare gli slug.', 'crescendo' ) );
+		}
+
+		check_admin_referer( 'crescendo_rialinea_slug' );
+
+		crescendo_rialinea_slug_edizioni();
+
+		wp_safe_redirect(
+			add_query_arg(
+				'slug_rialineati',
+				'1',
+				admin_url( 'admin.php?page=crescendo' )
+			)
+		);
+		exit;
+	}
 );
 
 /**

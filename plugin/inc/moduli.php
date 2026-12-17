@@ -2262,3 +2262,139 @@ add_action(
 		}
 	}
 );
+
+/* -------------------------------------------------------------------------
+ * Duplicazione di un modulo
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Crea una bozza copiando campi e impostazioni di un modulo.
+ *
+ * Non copia le iscrizioni: sono un altro tipo di contenuto e restano legate
+ * al modulo originale. La copia nasce sempre in bozza, così non raccoglie
+ * iscrizioni finché non viene pubblicata.
+ *
+ * @param int $modulo_id Modulo da copiare.
+ * @return int ID della copia, oppure 0 se il modulo non esiste.
+ */
+function crescendo_duplica_modulo( int $modulo_id ): int {
+	$originale = get_post( $modulo_id );
+
+	if ( ! $originale || CRESCENDO_MODULO_CPT !== $originale->post_type ) {
+		return 0;
+	}
+
+	$titolo = sprintf(
+		/* translators: %s: titolo del modulo originale */
+		__( 'Copia di %s', 'crescendo' ),
+		get_the_title( $modulo_id )
+	);
+
+	$nuovo_id = wp_insert_post(
+		array(
+			'post_type'      => CRESCENDO_MODULO_CPT,
+			'post_status'    => 'draft',
+			'post_title'     => $titolo,
+			'post_content'   => $originale->post_content,
+			'post_excerpt'   => $originale->post_excerpt,
+			'post_author'    => get_current_user_id(),
+			'comment_status' => $originale->comment_status,
+			'ping_status'    => $originale->ping_status,
+		),
+		true
+	);
+
+	if ( is_wp_error( $nuovo_id ) ) {
+		return 0;
+	}
+
+	$nuovo_id = (int) $nuovo_id;
+	$esclusi  = array( '_edit_lock', '_edit_last', '_wp_old_slug', '_wp_trash_meta_status', '_wp_trash_meta_time' );
+
+	foreach ( get_post_meta( $modulo_id ) as $chiave => $valori ) {
+		if ( in_array( $chiave, $esclusi, true ) ) {
+			continue;
+		}
+
+		foreach ( (array) $valori as $valore ) {
+			add_post_meta( $nuovo_id, $chiave, maybe_unserialize( $valore ) );
+		}
+	}
+
+	return $nuovo_id;
+}
+
+/**
+ * Azione "Duplica" nella lista dei moduli.
+ */
+add_filter(
+	'post_row_actions',
+	static function ( $actions, $post ) {
+		if ( ! $post instanceof WP_Post || CRESCENDO_MODULO_CPT !== $post->post_type || ! current_user_can( 'edit_post', (int) $post->ID ) ) {
+			return $actions;
+		}
+
+		$url = wp_nonce_url(
+			admin_url( 'edit.php?post_type=' . CRESCENDO_MODULO_CPT . '&action=crescendo_duplica_modulo&post=' . (int) $post->ID ),
+			'crescendo_duplica_modulo_' . (int) $post->ID
+		);
+
+		$actions['crescendo_duplica'] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Duplica', 'crescendo' ) . '</a>';
+
+		return $actions;
+	},
+	10,
+	2
+);
+
+/**
+ * Esegue la duplicazione e apre l'editor della copia.
+ */
+add_action(
+	'admin_action_crescendo_duplica_modulo',
+	static function (): void {
+		$modulo_id = absint( $_GET['post'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		check_admin_referer( 'crescendo_duplica_modulo_' . $modulo_id );
+
+		if ( ! current_user_can( 'edit_post', $modulo_id ) ) {
+			wp_die( esc_html__( 'Non hai il permesso di duplicare questo modulo.', 'crescendo' ) );
+		}
+
+		$nuovo_id = crescendo_duplica_modulo( $modulo_id );
+
+		if ( 0 === $nuovo_id ) {
+			wp_die( esc_html__( 'Modulo non trovato.', 'crescendo' ) );
+		}
+
+		wp_safe_redirect(
+			add_query_arg(
+				'crescendo_duplicato',
+				'1',
+				admin_url( 'post.php?post=' . $nuovo_id . '&action=edit' )
+			)
+		);
+		exit;
+	}
+);
+
+/**
+ * Conferma dopo la duplicazione.
+ */
+add_action(
+	'admin_notices',
+	static function (): void {
+		if ( '1' !== (string) ( $_GET['crescendo_duplicato'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! $screen || CRESCENDO_MODULO_CPT !== $screen->post_type || 'post' !== $screen->base ) {
+			return;
+		}
+
+		echo '<div class="notice notice-success is-dismissible"><p>';
+		esc_html_e( 'Modulo duplicato come bozza: controlla i campi e le impostazioni, poi pubblica la copia.', 'crescendo' );
+		echo '</p></div>';
+	}
+);

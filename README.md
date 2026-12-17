@@ -6,7 +6,7 @@ blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
 - Tema: **Crescendo Gutenberg** `0.8.3`
-- Plugin: **Crescendo Core** `0.9.2`
+- Plugin: **Crescendo Core** `0.9.3`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -168,9 +168,12 @@ citazioni. Contenuto largo **1200 px**.
   spegne banner e redirect Iubenda; spenta, il footer usa le pagine Privacy e
   Cookie locali.
 - **Moduli** — si creano i moduli e si scelgono i campi; il blocco *Modulo
-  iscrizione* li mostra.
+  iscrizione* li mostra. Nella lista dei moduli l'azione **Duplica** crea una
+  bozza con gli stessi campi e impostazioni.
 - **Team** — ruolo predefinito per chi non ha un ruolo scritto, e inserimento
   multiplo dei membri.
+- **Eventi** — il pulsante **Rialinea ora** dà il nome pulito all'edizione
+  corrente e un suffisso con anno (o anno-mese-giorno) alle passate.
 
 ---
 
@@ -192,6 +195,9 @@ citazioni. Contenuto largo **1200 px**.
   locale il sito può vivere in una sottocartella.
 - **Una cosa per volta**: si cambia un elemento, si guarda il risultato a 390,
   768 e 1280 px, poi si continua.
+- **Slug delle edizioni**: il nome pulito è sempre della corrente; le passate
+  prendono anno, mese e giorno finché il nome è unico. I suffissi numerici
+  (-2, -3) non si usano.
 
 ---
 

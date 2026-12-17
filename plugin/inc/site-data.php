@@ -225,6 +225,19 @@ function crescendo_render_site_data_section(): void {
 			?>
 		</table>
 
+		<h3><?php esc_html_e( 'Eventi', 'crescendo' ); ?></h3>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Slug delle edizioni', 'crescendo' ); ?></th>
+				<td>
+					<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=crescendo_rialinea_slug' ), 'crescendo_rialinea_slug' ) ); ?>">
+						<?php esc_html_e( 'Rialinea ora', 'crescendo' ); ?>
+					</a>
+					<p class="description"><?php esc_html_e( 'Dà il nome pulito all’edizione corrente e un suffisso con anno (o anno-mese) alle passate. Serve se una nuova edizione ha preso un suffisso invece del nome pulito.', 'crescendo' ); ?></p>
+				</td>
+			</tr>
+		</table>
+
 		<h3><?php esc_html_e( 'Contatti', 'crescendo' ); ?></h3>
 		<table class="form-table" role="presentation">
 			<?php

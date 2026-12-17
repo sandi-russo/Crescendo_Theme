@@ -52,6 +52,10 @@ function crescendo_render_admin_page(): void {
 			<div class="notice notice-error"><p><?php esc_html_e( 'Invio non riuscito. Controlla server, porta, utente e password SMTP.', 'crescendo' ); ?></p></div>
 		<?php endif; ?>
 
+		<?php if ( '1' === (string) ( $_GET['slug_rialineati'] ?? '' ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Slug delle edizioni riallineati.', 'crescendo' ); ?></p></div>
+		<?php endif; ?>
+
 		<?php crescendo_render_site_data_section(); ?>
 	</div>
 	<?php
