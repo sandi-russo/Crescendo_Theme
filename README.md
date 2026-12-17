@@ -5,8 +5,8 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.2`
-- Plugin: **Crescendo Core** `0.9.1`
+- Tema: **Crescendo Gutenberg** `0.8.3`
+- Plugin: **Crescendo Core** `0.9.2`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -111,7 +111,7 @@ Tutti nella categoria **Crescendo**.
 | Edizioni precedenti | Elenco delle edizioni passate con foto, anno e dati. |
 | Eventi principali | Griglia di eventi scelti a mano: ogni card porta alla pagina madre. |
 | Famiglia — descrizione fissa | La descrizione della famiglia dell'evento corrente. |
-| Domande frequenti | Elenco di domande e risposte, gestito dal pannello. |
+| Domande frequenti | Elenco di domande e risposte, gestito dal pannello. Le risposte accettano grassetto e corsivo. |
 | Piè di pagina | Footer navy con marchio, menu, contatti e dati dell'associazione. |
 | Foto evento (fila da 3) | Le foto dell'evento in una fila uniforme di tre card 4:3. |
 | Galleria a dissolvenza | Slider a tutta larghezza con dissolvenza tra le foto. |
@@ -127,7 +127,7 @@ Tutti nella categoria **Crescendo**.
 | OnBoard | Sezione podcast: titolo, descrizione e l'ultima puntata. |
 | Recapiti | Scheda con email, indirizzo e social presi dalle impostazioni del sito. |
 | Sidebar evento | Info pratiche, countdown, iscrizione e risorse dell'evento. |
-| Team | Le schede dei membri: foto o iniziali, nome, ruolo e social. |
+| Team | Le schede dei membri: foto o iniziali, nome, ruolo e social. Stesso aspetto in home e nella pagina Team. |
 | Testata pagina | Banda colorata con il titolo della pagina o dell'archivio. |
 | Testo (Crescendo) | Testo con colore, misura, allineamento, interlinea, rientro e larghezza visibili nell'editor. |
 | Video (Crescendo) | Griglia di video con card, numero, titolo e pulsante play. |

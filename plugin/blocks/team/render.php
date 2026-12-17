@@ -68,11 +68,20 @@ if ( ! $crescendo_membri && ! $crescendo_editor ) {
 	return;
 }
 
+// Quattro membri o meno stanno in una riga sola: niente card orfana sotto.
+$crescendo_conteggio = count( $crescendo_membri );
+$crescendo_colonne   = $crescendo_conteggio > 0 && $crescendo_conteggio <= 4 ? $crescendo_conteggio : 3;
+$crescendo_stile     = '--crescendo-team-colonne:' . $crescendo_colonne . ';';
+
+if ( '' !== $crescendo_sfondo ) {
+	$crescendo_stile .= 'background-color:var(--wp--preset--color--' . esc_attr( $crescendo_sfondo ) . ');';
+}
+
 $crescendo_empty_message = 'preferiti' === $crescendo_selezione
 	? __( 'Nessun membro in evidenza. Metti la spunta "In evidenza in home" nella scheda del membro.', 'crescendo' )
 	: __( 'Aggiungi i membri da Crescendo → Team.', 'crescendo' );
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => crescendo_larghezza_classe( $attributes, 'wp-block-crescendo-team crescendo-team-section' ), 'style' => '' !== $crescendo_sfondo ? 'background-color:var(--wp--preset--color--' . esc_attr( $crescendo_sfondo ) . ');' : '' ) ); ?>>
+<section <?php echo get_block_wrapper_attributes( array( 'class' => crescendo_larghezza_classe( $attributes, 'wp-block-crescendo-team crescendo-team-section' ), 'style' => $crescendo_stile ) ); ?>>
 	<div class="crescendo-team-section__inner">
 		<?php if ( '' !== $crescendo_titolo || '' !== $crescendo_desc ) : ?>
 			<header class="crescendo-team-section__head<?php echo '' === $crescendo_desc ? ' is-no-desc' : ''; ?>">

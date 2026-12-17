@@ -3,6 +3,7 @@
 
 	var el = element.createElement;
 	var Fragment = element.Fragment;
+	var RichText = blockEditor.RichText;
 	var __ = i18n.__;
 
 	blocks.registerBlockType( 'crescendo/faq', {
@@ -98,12 +99,19 @@
 									value: item.domanda || '',
 									onChange: function ( value ) { aggiorna( indice, 'domanda', value ); },
 								} ),
-								el( components.TextareaControl, {
-									label: __( 'Risposta', 'crescendo' ),
-									help: __( 'Testo che compare aprendo la domanda.', 'crescendo' ),
-									value: item.risposta || '',
-									onChange: function ( value ) { aggiorna( indice, 'risposta', value ); },
-								} ),
+								el(
+									components.BaseControl,
+									{
+										label: __( 'Risposta', 'crescendo' ),
+										help: __( 'Puoi usare il grassetto e il corsivo dalla barra che compare nel testo.', 'crescendo' ),
+									},
+									el( RichText, {
+										placeholder: __( 'Testo che compare aprendo la domanda.', 'crescendo' ),
+										allowedFormats: [ 'core/bold', 'core/italic' ],
+										value: item.risposta || '',
+										onChange: function ( value ) { aggiorna( indice, 'risposta', value ); },
+									} )
+								),
 								el( components.Button, {
 									isDestructive: true,
 									variant: 'secondary',

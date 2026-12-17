@@ -1768,20 +1768,22 @@ body.home .wp-site-blocks > main {
 
 .crescendo-team-section__grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--crescendo-team-colonne, 3), minmax(0, 1fr));
+    align-items: start;
     gap: var(--wp--preset--spacing--40);
 }
 
 .crescendo-team-card {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     min-width: 0;
     padding: var(--wp--preset--spacing--40);
-    border: var(--wp--custom--border--card);
-    border-radius: var(--wp--preset--border-radius--large);
+    border: var(--wp--custom--event-border-subtle);
+    border-radius: var(--wp--custom--event-radius-lg);
     background: var(--wp--preset--color--pure-white);
-    text-align: center;
+    text-align: left;
 }
 
 .crescendo-team-card:hover,
@@ -1789,15 +1791,23 @@ body.home .wp-site-blocks > main {
     border-color: color-mix(in srgb, var(--wp--preset--color--ink-black) 28%, transparent);
 }
 
+.crescendo-team-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--wp--preset--spacing--30);
+    min-width: 0;
+}
+
 .crescendo-team-card__media {
+    flex: 0 0 4rem;
     display: grid;
     place-items: center;
-    width: 6rem;
-    height: 6rem;
-    margin: 0 0 var(--wp--preset--spacing--30);
+    width: 4rem;
+    height: 4rem;
+    margin: 0;
     overflow: hidden;
     border-radius: 50%;
-    background: var(--wp--preset--color--soft-peach);
+    background: color-mix(in srgb, var(--wp--preset--color--event-navy) 8%, transparent);
 }
 
 .crescendo-team-card__photo {
@@ -1809,18 +1819,22 @@ body.home .wp-site-blocks > main {
 
 .crescendo-team-card__initials {
     font-family: var(--wp--preset--font-family--poppins);
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: 1.1rem;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: 0;
-    color: var(--wp--preset--color--ink-black);
+    color: var(--wp--preset--color--event-navy);
+}
+
+.crescendo-team-card__info {
+    min-width: 0;
 }
 
 .crescendo-team-card__name {
     margin: 0;
     font-family: var(--wp--preset--font-family--poppins);
-    font-size: var(--wp--preset--font-size--medium);
-    font-weight: 600;
+    font-size: 1.05rem;
+    font-weight: 700;
     line-height: 1.25;
     color: var(--wp--preset--color--ink-black);
     text-wrap: balance;
@@ -1828,18 +1842,30 @@ body.home .wp-site-blocks > main {
 
 .crescendo-team-card__role {
     margin: var(--wp--preset--spacing--20) 0 0;
-    font-size: var(--wp--preset--font-size--small);
+    font-size: 0.78rem;
+    font-weight: 600;
     line-height: 1.35;
-    color: color-mix(in srgb, var(--wp--preset--color--ink-black) 72%, transparent);
+    letter-spacing: 0.02em;
+    color: var(--wp--preset--color--event-crimson);
+}
+
+.crescendo-team-card__bio {
+    margin: var(--wp--preset--spacing--30) 0 0;
+    padding-top: var(--wp--preset--spacing--30);
+    border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--event-navy) 10%, transparent);
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--wp--preset--color--event-muted);
 }
 
 .crescendo-team-card__social {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--wp--preset--spacing--20);
-    margin: var(--wp--preset--spacing--30) 0 0;
-    padding: 0;
+    margin: auto 0 0;
+    padding: var(--wp--preset--spacing--30) 0 0;
     list-style: none;
 }
 
@@ -1894,14 +1920,11 @@ body.home .wp-site-blocks > main {
     .crescendo-team-card {
         padding: var(--wp--preset--spacing--30);
     }
+}
 
-    .crescendo-team-card__media {
-        width: 5.5rem;
-        height: 5.5rem;
-    }
-
-    .crescendo-team-card__initials {
-        font-size: 1.35rem;
+@media (max-width: 37.5rem) {
+    .crescendo-team-section__grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -2014,7 +2037,6 @@ body.home .wp-site-blocks > main {
     width: 1.75em;
     height: auto;
     transform: translateY(0.08em) rotate(-5deg);
-    transition: transform var(--wp--custom--transition--base, 200ms ease);
 }
 
 .crescendo-dona__note {
@@ -2083,13 +2105,6 @@ body.home .wp-site-blocks > main {
 .crescendo-dona__copy:focus-visible,
 .crescendo-dona__copy.is-copied {
     background: var(--wp--preset--color--ink-black);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .crescendo-dona__title:hover .crescendo-dona__heart,
-    .crescendo-dona__title:focus-within .crescendo-dona__heart {
-        transform: translateY(0.08em) rotate(0deg) scale(1.05);
-    }
 }
 
 @media (max-width: 47.99rem) {
@@ -8440,106 +8455,7 @@ body.single-evento {
     aspect-ratio: auto;
 }
 
-/* 2. Avatar: niente pesca, blu notte tenue. */
-.crescendo-team-card__media {
-    width: 4rem;
-    height: 4rem;
-    background: color-mix(in srgb, var(--wp--preset--color--event-navy) 8%, transparent);
-}
-
-.crescendo-team-card__initials {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--wp--preset--color--event-navy);
-}
-
-.crescendo-team-card__bio {
-    display: -webkit-box;
-    overflow: hidden;
-    margin: var(--wp--preset--spacing--20) 0 0;
-    font-family: var(--wp--preset--font-family--poppins);
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: color-mix(in srgb, var(--wp--preset--color--ink-black) 64%, transparent);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-}
-
-/* Pagina Team: 3 colonne, testa orizzontale, bio intera. */
-.crescendo-team-page .crescendo-team-section__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-}
-
-.crescendo-team-page .crescendo-team-card {
-    align-items: stretch;
-    border: var(--wp--custom--event-border-subtle);
-    border-radius: var(--wp--custom--event-radius-lg);
-    text-align: left;
-}
-
-.crescendo-team-page .crescendo-team-card__header {
-    display: flex;
-    align-items: center;
-    gap: var(--wp--preset--spacing--30);
-    min-width: 0;
-}
-
-.crescendo-team-page .crescendo-team-card__media {
-    flex: 0 0 4rem;
-    width: 4rem;
-    height: 4rem;
-    margin: 0;
-}
-
-.crescendo-team-page .crescendo-team-card__info {
-    min-width: 0;
-}
-
-.crescendo-team-page .crescendo-team-card__name {
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.25;
-}
-
-.crescendo-team-page .crescendo-team-card__role {
-    margin: var(--wp--preset--spacing--20) 0 0;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--wp--preset--color--event-crimson);
-}
-
-/* Bio intera: niente puntini di sospensione nella pagina Team. */
-.crescendo-team-page .crescendo-team-card__bio {
-    display: block;
-    overflow: visible;
-    margin: var(--wp--preset--spacing--30) 0 0;
-    padding-top: var(--wp--preset--spacing--30);
-    border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--event-navy) 10%, transparent);
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--wp--preset--color--event-muted);
-    -webkit-line-clamp: unset;
-}
-
-.crescendo-team-page .crescendo-team-card__social {
-    justify-content: flex-start;
-    margin-top: auto;
-    padding-top: var(--wp--preset--spacing--30);
-}
-
-@media (max-width: 60rem) {
-    .crescendo-team-page .crescendo-team-section__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 37.5rem) {
-    .crescendo-team-page .crescendo-team-section__grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
+/* 2. Le schede dei membri sono uniformi in ogni pagina: vedi il blocco Team. */
 
 /* 3. "Vuoi dare una mano?" diventa un banner bianco 1200. */
 .crescendo-team__join {
