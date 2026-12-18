@@ -32,15 +32,17 @@
 				title: __( 'Dettagli partnership', 'crescendo' ),
 				initialOpen: true,
 			},
-			el( components.DateControl, {
+			el( components.TextControl, {
 				label: __( 'Data d’inizio', 'crescendo' ),
 				help: __( 'Serve per ordinare le partnership e per la barra in home.', 'crescendo' ),
+				type: 'date',
 				value: meta._crescendo_data_inizio || '',
 				onChange: function ( value ) { update( '_crescendo_data_inizio', value || '' ); },
 			} ),
-			el( components.DateControl, {
+			el( components.TextControl, {
 				label: __( 'Data di fine (facoltativa)', 'crescendo' ),
 				help: __( 'Se la data è passata la partnership risulta conclusa.', 'crescendo' ),
+				type: 'date',
 				value: meta._crescendo_data_fine || '',
 				onChange: function ( value ) { update( '_crescendo_data_fine', value || '' ); },
 			} ),
