@@ -32,6 +32,24 @@
 				title: __( 'Dettagli partnership', 'crescendo' ),
 				initialOpen: true,
 			},
+			el( components.DateControl, {
+				label: __( 'Data d’inizio', 'crescendo' ),
+				help: __( 'Serve per ordinare le partnership e per la barra in home.', 'crescendo' ),
+				value: meta._crescendo_data_inizio || '',
+				onChange: function ( value ) { update( '_crescendo_data_inizio', value || '' ); },
+			} ),
+			el( components.DateControl, {
+				label: __( 'Data di fine (facoltativa)', 'crescendo' ),
+				help: __( 'Se la data è passata la partnership risulta conclusa.', 'crescendo' ),
+				value: meta._crescendo_data_fine || '',
+				onChange: function ( value ) { update( '_crescendo_data_fine', value || '' ); },
+			} ),
+			el( components.TextControl, {
+				label: __( 'Occhiello', 'crescendo' ),
+				help: __( 'Compare accanto al titolo, es. «Prima edizione».', 'crescendo' ),
+				value: meta._crescendo_occhiello || '',
+				onChange: function ( value ) { update( '_crescendo_occhiello', value ); },
+			} ),
 			el( components.TextControl, {
 				label: __( 'Link al sito del partner', 'crescendo' ),
 				help: __( 'Compare come pulsante nella pagina della partnership.', 'crescendo' ),

@@ -5,8 +5,8 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.4`
-- Plugin: **Crescendo Core** `0.9.5`
+- Tema: **Crescendo Gutenberg** `0.8.5`
+- Plugin: **Crescendo Core** `0.9.6`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -119,6 +119,7 @@ Tutti nella categoria **Crescendo**.
 | Incubatore | Testo di presentazione e mosaico di foto. |
 | Indice eventi | Elenco di eventi con immagine, data, titolo e luogo; può scorrere come carosello. |
 | Indice partnership | Elenco delle partnership con immagine, titolo e descrizione. |
+| Partnership in evidenza | Barra con data, titolo e freccia per la partnership corrente o scelta. |
 | Indice podcast | Elenco automatico delle puntate, letto dal canale YouTube. |
 | Info evento + countdown | Data, luogo, quota e conto alla rovescia in due card affiancate. |
 | Link partnership | Pulsante verso il sito del partner. |
@@ -201,6 +202,9 @@ citazioni. Contenuto largo **1200 px**.
 - **Slug delle edizioni**: il nome pulito è sempre della corrente; le passate
   prendono anno, mese e giorno finché il nome è unico. I suffissi numerici
   (-2, -3) non si usano.
+- **Filtri in bacheca**: Iscrizioni si filtra per modulo con `crescendo_modulo`
+  (il parametro `modulo` è una query var del tipo di contenuto e non funziona);
+  Moduli si filtra per evento con `crescendo_evento`.
 - **Moduli ed eventi**: il collegamento è a due vie (`_crescendo_modulo_id`
   sull'evento, `_crescendo_modulo_evento_id` sul modulo). Nome e slug del
   modulo vengono impostati una volta sola, poi restano modificabili a mano.

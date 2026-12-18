@@ -9890,3 +9890,141 @@ body.home .crescendo-indice__all {
         min-height: 0;
     }
 }
+
+/* ---------------------------------------------------------------- *
+ * Partnership: schede con data e barra in evidenza
+ * ---------------------------------------------------------------- */
+
+.crescendo-card__date {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.crescendo-card__occhiello {
+    margin: -8px 0 16px;
+    font-size: var(--wp--preset--font-size--small);
+    color: var(--wp--preset--color--event-muted);
+}
+
+.crescendo-card__stato {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 4px 10px;
+    border-radius: var(--wp--preset--border-radius--pill);
+    background: var(--wp--preset--color--event-sand);
+    color: var(--wp--preset--color--event-muted);
+    font-size: var(--wp--preset--font-size--small);
+    font-weight: 600;
+}
+
+.crescendo-partnership-evidenza {
+    padding-block: var(--wp--custom--section-padding);
+}
+
+.crescendo-partnership-evidenza__inner {
+    max-width: var(--wp--style--global--wide-size, 75rem);
+    margin-inline: auto;
+    padding-inline: var(--wp--preset--spacing--40);
+}
+
+.crescendo-partnership-evidenza__bar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--wp--preset--spacing--30);
+    min-height: 60px;
+    padding: 0 10px 0 14px;
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--off-white) 16%, transparent);
+    border-radius: var(--wp--preset--border-radius--pill);
+    background: var(--wp--preset--color--midnight-navy);
+    color: var(--wp--preset--color--off-white);
+    text-decoration: none;
+}
+
+.crescendo-partnership-evidenza__bar:hover,
+.crescendo-partnership-evidenza__bar:focus-visible {
+    background: var(--wp--preset--color--event-navy);
+}
+
+.crescendo-partnership-evidenza__bar:focus-visible {
+    outline: 2px solid var(--wp--preset--color--soft-peach);
+    outline-offset: 3px;
+}
+
+.crescendo-partnership-evidenza__data {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.crescendo-partnership-evidenza__giorno {
+    font-family: var(--wp--preset--font-family--anton);
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.crescendo-partnership-evidenza__mese {
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.crescendo-partnership-evidenza__testo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-right: auto;
+}
+
+.crescendo-partnership-evidenza__etichetta {
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wp--preset--color--soft-peach);
+}
+
+.crescendo-partnership-evidenza__titolo {
+    overflow: hidden;
+    font-family: var(--wp--preset--font-family--poppins);
+    font-size: 1rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crescendo-partnership-evidenza__occhiello {
+    font-weight: 400;
+    color: color-mix(in srgb, var(--wp--preset--color--off-white) 75%, transparent);
+}
+
+.crescendo-partnership-evidenza__freccia {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--wp--preset--color--soft-peach);
+    color: var(--wp--preset--color--ink-black);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 47.99rem) {
+    .crescendo-partnership-evidenza__bar {
+        gap: var(--wp--preset--spacing--20);
+    }
+
+    .crescendo-partnership-evidenza__giorno {
+        font-size: 1.4rem;
+    }
+
+    .crescendo-partnership-evidenza__titolo {
+        white-space: normal;
+    }
+}

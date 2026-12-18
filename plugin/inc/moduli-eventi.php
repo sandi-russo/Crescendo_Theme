@@ -336,6 +336,76 @@ add_filter(
 	}
 );
 
+/**
+ * Filtro per evento nella lista dei moduli.
+ */
+add_action(
+	'restrict_manage_posts',
+	static function ( string $post_type ): void {
+		if ( 'modulo' !== $post_type ) {
+			return;
+		}
+
+		$eventi    = get_posts(
+			array(
+				'post_type'      => 'evento',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'posts_per_page' => -1,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			)
+		);
+		$corrente = isset( $_GET['crescendo_evento'] ) ? absint( $_GET['crescendo_evento'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		?>
+		<select name="crescendo_evento">
+			<option value="0"><?php esc_html_e( 'Tutti gli eventi', 'crescendo' ); ?></option>
+			<?php foreach ( $eventi as $evento ) : ?>
+				<option value="<?php echo esc_attr( (string) $evento->ID ); ?>" <?php selected( $corrente, (int) $evento->ID ); ?>><?php echo esc_html( get_the_title( $evento ) ); ?></option>
+			<?php endforeach; ?>
+		</select>
+		<?php
+	}
+);
+
+add_action(
+	'pre_get_posts',
+	static function ( WP_Query $query ): void {
+		if ( ! is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+
+		global $pagenow;
+
+		if ( 'edit.php' !== $pagenow || 'modulo' !== (string) $query->get( 'post_type' ) ) {
+			return;
+		}
+
+		$evento = isset( $_GET['crescendo_evento'] ) ? absint( $_GET['crescendo_evento'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 0 === $evento ) {
+			return;
+		}
+
+		$moduli = get_posts(
+			array(
+				'post_type'      => 'modulo',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+
+		$selezionati = array_values(
+			array_filter(
+				$moduli,
+				static fn( $modulo_id ): bool => crescendo_modulo_evento_collegato( (int) $modulo_id ) === $evento
+			)
+		);
+
+		$query->set( 'post__in', $selezionati ? $selezionati : array( 0 ) );
+	}
+);
+
 add_action(
 	'manage_modulo_posts_custom_column',
 	static function ( string $column, int $post_id ): void {

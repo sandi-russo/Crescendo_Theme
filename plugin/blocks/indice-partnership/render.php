@@ -17,15 +17,17 @@ $crescendo_per    = max( 1, min( 24, (int) ( $attributes['perPage'] ?? 9 ) ) );
 $crescendo_cards  = max( 1, min( 4, (int) ( $attributes['cards'] ?? 3 ) ) );
 $crescendo_formato = 'carosello' === ( $attributes['formato'] ?? '' ) ? 'carosello' : 'griglia';
 
-$crescendo_posts = get_posts(
-	array(
-		'post_type'      => 'partnership',
-		'post_status'    => 'publish',
-		'posts_per_page' => $crescendo_per,
-		'orderby'        => 'title',
-		'order'          => 'ASC',
-	)
-);
+$crescendo_posts = function_exists( 'crescendo_partnership_elenco' )
+	? crescendo_partnership_elenco( $crescendo_per )
+	: get_posts(
+		array(
+			'post_type'      => 'partnership',
+			'post_status'    => 'publish',
+			'posts_per_page' => $crescendo_per,
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		)
+	);
 
 $crescendo_script = CRESCENDO_PLUGIN_DIR . 'assets/carosello.js';
 
@@ -85,9 +87,27 @@ if ( 'carosello' === $crescendo_formato && file_exists( $crescendo_script ) ) {
 							</figure>
 
 							<div class="crescendo-card__body">
-								<span class="crescendo-card__category"><?php esc_html_e( 'Partnership', 'crescendo' ); ?></span>
+								<?php
+								$crescendo_data      = function_exists( 'crescendo_partnership_data' ) ? crescendo_partnership_data( (int) $crescendo_post->ID ) : '';
+								$crescendo_occhiello = function_exists( 'crescendo_partnership_occhiello' ) ? crescendo_partnership_occhiello( (int) $crescendo_post->ID ) : '';
+								$crescendo_conclusa  = function_exists( 'crescendo_partnership_conclusa' ) && crescendo_partnership_conclusa( (int) $crescendo_post->ID );
+								?>
+								<span class="crescendo-card__category">
+									<?php esc_html_e( 'Partnership', 'crescendo' ); ?>
+									<?php if ( '' !== $crescendo_data ) : ?>
+										<span class="crescendo-card__date"> · <?php echo esc_html( date_i18n( 'd/m/Y', (int) strtotime( $crescendo_data ) ) ); ?></span>
+									<?php endif; ?>
+								</span>
 
 								<h3 class="crescendo-card__title"><?php echo esc_html( get_the_title( $crescendo_post ) ); ?></h3>
+
+								<?php if ( '' !== $crescendo_occhiello ) : ?>
+									<p class="crescendo-card__occhiello"><?php echo esc_html( $crescendo_occhiello ); ?></p>
+								<?php endif; ?>
+
+								<?php if ( $crescendo_conclusa ) : ?>
+									<p class="crescendo-card__stato"><?php esc_html_e( 'Conclusa', 'crescendo' ); ?></p>
+								<?php endif; ?>
 
 								<?php if ( '' !== trim( $crescendo_excerpt ) ) : ?>
 									<p class="crescendo-card__text"><?php echo esc_html( wp_trim_words( $crescendo_excerpt, 18 ) ); ?></p>

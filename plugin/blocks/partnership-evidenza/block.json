@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "crescendo/partnership-evidenza",
+  "title": "Partnership in evidenza",
+  "category": "crescendo",
+  "icon": "groups",
+  "description": "Barra con la partnership corrente o scelta, come il prossimo evento.",
+  "textdomain": "crescendo",
+  "attributes": {
+    "id": {
+      "type": "integer",
+      "default": 0
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "full"
+    ],
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./editor.js"
+}

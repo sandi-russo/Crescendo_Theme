@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function (): void {
-		$blocks = array( 'hero', 'incubatore', 'testo', 'numeri', 'aree', 'citazione', 'faq', 'biglietto', 'indice-eventi', 'eventi-principali', 'calendario', 'dettagli-evento', 'onboard', 'team', 'dona', 'testata', 'galleria', 'attivita', 'countdown', 'info-evento', 'chiusura', 'edizioni', 'modulo', 'donazione', 'footer', 'indice-podcast', 'recapiti', 'copia-cf', 'indice-partnership', 'link-partner', 'famiglia', 'sidebar-evento', 'foto-evento', 'tutorial' );
+		$blocks = array( 'hero', 'incubatore', 'testo', 'numeri', 'aree', 'citazione', 'faq', 'biglietto', 'indice-eventi', 'eventi-principali', 'calendario', 'dettagli-evento', 'onboard', 'team', 'dona', 'testata', 'galleria', 'attivita', 'countdown', 'info-evento', 'chiusura', 'edizioni', 'modulo', 'donazione', 'footer', 'indice-podcast', 'recapiti', 'copia-cf', 'indice-partnership', 'link-partner', 'famiglia', 'sidebar-evento', 'foto-evento', 'tutorial', 'partnership-evidenza' );
 
 		foreach ( $blocks as $block ) {
 			$path = CRESCENDO_PLUGIN_DIR . 'blocks/' . $block;
@@ -96,6 +96,7 @@ function crescendo_larghezza_default(): array {
 		'crescendo/sidebar-evento'    => false,
 		'crescendo/foto-evento'       => false,
 		'crescendo/tutorial'          => true,
+		'crescendo/partnership-evidenza' => true,
 	);
 }
 
@@ -211,6 +212,20 @@ add_action(
 			wp_add_inline_script(
 				$chiusura_handle,
 				'window.crescendoModuli = ' . wp_json_encode( $moduli_list ) . '; window.crescendoEventi = ' . wp_json_encode( crescendo_eventi_editor_list() ) . ';',
+				'before'
+			);
+		}
+
+		$partnership_handle = function_exists( 'generate_block_asset_handle' )
+			? generate_block_asset_handle( 'crescendo/partnership-evidenza', 'editorScript' )
+			: 'crescendo-partnership-evidenza-editor-script';
+
+		if ( wp_script_is( $partnership_handle, 'registered' ) ) {
+			$partnership_list = function_exists( 'crescendo_partnership_editor_list' ) ? crescendo_partnership_editor_list() : array();
+
+			wp_add_inline_script(
+				$partnership_handle,
+				'window.crescendoPartnerships = ' . wp_json_encode( $partnership_list ) . ';',
 				'before'
 			);
 		}

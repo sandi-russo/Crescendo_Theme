@@ -70,6 +70,59 @@ add_action(
 
 		register_post_meta(
 			'partnership',
+			'_crescendo_data_inizio',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'default'           => '',
+				'sanitize_callback' => static function ( $value ): string {
+					$data = (string) $value;
+
+					return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data ) ? $data : '';
+				},
+				'auth_callback'     => static function (): bool {
+					return current_user_can( 'edit_posts' );
+				},
+			)
+		);
+
+		register_post_meta(
+			'partnership',
+			'_crescendo_data_fine',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'default'           => '',
+				'sanitize_callback' => static function ( $value ): string {
+					$data = (string) $value;
+
+					return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data ) ? $data : '';
+				},
+				'auth_callback'     => static function (): bool {
+					return current_user_can( 'edit_posts' );
+				},
+			)
+		);
+
+		register_post_meta(
+			'partnership',
+			'_crescendo_occhiello',
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_text_field',
+				'auth_callback'     => static function (): bool {
+					return current_user_can( 'edit_posts' );
+				},
+			)
+		);
+
+		register_post_meta(
+			'partnership',
 			'_crescendo_galleria',
 			array(
 				'type'              => 'array',
@@ -156,4 +209,139 @@ function crescendo_partnership_logo_id( int $post_id ): int {
  */
 function crescendo_partnership_link( int $post_id ): string {
 	return (string) get_post_meta( $post_id, '_crescendo_link', true );
+}
+
+/**
+ * Data d'inizio della partnership.
+ *
+ * @param int $post_id ID.
+ * @return string
+ */
+function crescendo_partnership_data( int $post_id ): string {
+	return (string) get_post_meta( $post_id, '_crescendo_data_inizio', true );
+}
+
+/**
+ * Occhiello della partnership.
+ *
+ * @param int $post_id ID.
+ * @return string
+ */
+function crescendo_partnership_occhiello( int $post_id ): string {
+	return trim( (string) get_post_meta( $post_id, '_crescendo_occhiello', true ) );
+}
+
+/**
+ * Una partnership è conclusa quando è passata la data di fine, o quella d'inizio.
+ *
+ * @param int $post_id ID.
+ * @return bool
+ */
+function crescendo_partnership_conclusa( int $post_id ): bool {
+	$fine = (string) get_post_meta( $post_id, '_crescendo_data_fine', true );
+
+	if ( '' === $fine ) {
+		$fine = crescendo_partnership_data( $post_id );
+	}
+
+	return '' !== $fine && $fine < current_time( 'Y-m-d' );
+}
+
+/**
+ * Anno della partnership, per etichette e ordinamento.
+ *
+ * @param int $post_id ID.
+ * @return string
+ */
+function crescendo_partnership_anno( int $post_id ): string {
+	$data = crescendo_partnership_data( $post_id );
+
+	if ( '' !== $data ) {
+		return substr( $data, 0, 4 );
+	}
+
+	return (string) get_post_meta( $post_id, '_crescendo_anno', true );
+}
+
+/**
+ * Partnership ordinate per data, poi per titolo.
+ *
+ * @param int $limite Numero massimo, -1 per tutte.
+ * @return WP_Post[]
+ */
+function crescendo_partnership_elenco( int $limite = -1 ): array {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'partnership',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+		)
+	);
+
+	usort(
+		$posts,
+		static function ( WP_Post $a, WP_Post $b ): int {
+			$data_a = crescendo_partnership_data( (int) $a->ID );
+			$data_b = crescendo_partnership_data( (int) $b->ID );
+
+			if ( '' !== $data_a || '' !== $data_b ) {
+				$confronto = strcmp( $data_b, $data_a );
+
+				if ( 0 !== $confronto ) {
+					return $confronto;
+				}
+			}
+
+			return strcmp( $a->post_title, $b->post_title );
+		}
+	);
+
+	return $limite > 0 ? array_slice( $posts, 0, $limite ) : $posts;
+}
+
+/**
+ * Elenco delle partnership per i selettori dell'editor.
+ *
+ * @return array<int, array{id:int,title:string,status:string,data:string,etichetta:string}>
+ */
+function crescendo_partnership_editor_list(): array {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'partnership',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => -1,
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		)
+	);
+
+	$out = array();
+
+	foreach ( $posts as $post ) {
+		$data      = crescendo_partnership_data( (int) $post->ID );
+		$occhiello = crescendo_partnership_occhiello( (int) $post->ID );
+		$etichetta = '' !== $post->post_title ? $post->post_title : __( '(senza titolo)', 'crescendo' );
+
+		if ( '' !== $data ) {
+			$etichetta .= ' · ' . date_i18n( 'd/m/Y', (int) strtotime( $data ) );
+		}
+
+		if ( '' !== $occhiello ) {
+			$etichetta .= ' · ' . $occhiello;
+		}
+
+		if ( 'publish' !== $post->post_status ) {
+			$etichetta .= ' · ' . __( 'bozza', 'crescendo' );
+		}
+
+		$out[] = array(
+			'id'        => (int) $post->ID,
+			'title'     => '' !== $post->post_title ? $post->post_title : __( '(senza titolo)', 'crescendo' ),
+			'status'    => (string) $post->post_status,
+			'data'      => '' !== $data ? date_i18n( 'd/m/Y', (int) strtotime( $data ) ) : '',
+			'etichetta' => $etichetta,
+		);
+	}
+
+	return $out;
 }

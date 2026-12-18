@@ -963,7 +963,7 @@ add_action(
 				$limite = (int) ( crescendo_modulo_impostazioni( $post_id )['limite'] ?? 0 );
 				printf(
 					'<a href="%s">%s</a>',
-					esc_url( admin_url( 'edit.php?post_type=' . CRESCENDO_ISCRIZIONE_CPT . '&modulo=' . $post_id ) ),
+					esc_url( admin_url( 'edit.php?post_type=' . CRESCENDO_ISCRIZIONE_CPT . '&crescendo_modulo=' . $post_id ) ),
 					esc_html( $limite > 0 ? $count . ' / ' . $limite : (string) $count )
 				);
 				break;
@@ -1149,9 +1149,9 @@ add_action(
 				'order'          => 'ASC',
 			)
 		);
-		$corrente = isset( $_GET['modulo'] ) ? absint( $_GET['modulo'] ) : 0;
+		$corrente = isset( $_GET['crescendo_modulo'] ) ? absint( $_GET['crescendo_modulo'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		?>
-		<select name="modulo">
+		<select name="crescendo_modulo">
 			<option value="0"><?php esc_html_e( 'Tutti i moduli', 'crescendo' ); ?></option>
 			<?php foreach ( $moduli as $modulo ) : ?>
 				<option value="<?php echo esc_attr( (string) $modulo->ID ); ?>" <?php selected( $corrente, $modulo->ID ); ?>><?php echo esc_html( $modulo->post_title ); ?></option>
@@ -1168,25 +1168,30 @@ add_action(
 			return;
 		}
 
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		// get_current_screen() qui può non essere ancora disponibile: la
+		// schermata si controlla dal tipo di contenuto della query e da $pagenow.
+		global $pagenow;
 
-		if ( ! $screen || 'edit-' . CRESCENDO_ISCRIZIONE_CPT !== $screen->id ) {
+		if ( 'edit.php' !== $pagenow || CRESCENDO_ISCRIZIONE_CPT !== (string) $query->get( 'post_type' ) ) {
 			return;
 		}
 
-		$modulo = isset( $_GET['modulo'] ) ? absint( $_GET['modulo'] ) : 0;
+		$modulo = isset( $_GET['crescendo_modulo'] ) ? absint( $_GET['crescendo_modulo'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		if ( $modulo > 0 ) {
-			$query->set(
-				'meta_query',
-				array(
-					array(
-						'key'   => CRESCENDO_ISCRIZIONE_MODULO_META,
-						'value' => $modulo,
-						'type'  => 'NUMERIC',
-					),
+			$meta_query = array_values(
+				array_filter(
+					(array) $query->get( 'meta_query' ),
+					static fn( $clausola ): bool => is_array( $clausola ) && array() !== $clausola
 				)
 			);
+			$meta_query[] = array(
+				'key'   => CRESCENDO_ISCRIZIONE_MODULO_META,
+				'value' => $modulo,
+				'type'  => 'NUMERIC',
+			);
+
+			$query->set( 'meta_query', $meta_query );
 		}
 	}
 );
