@@ -111,6 +111,10 @@ add_filter(
 	static function ( array $classi ): array {
 		if ( is_page() && has_block( 'crescendo/indice-podcast', get_queried_object_id() ) ) {
 			$classi[] = 'crescendo-podcast-page';
+
+			if ( has_post_thumbnail( get_queried_object_id() ) ) {
+				$classi[] = 'crescendo-podcast-con-copertina';
+			}
 		}
 
 		if ( is_page( 'team' ) ) {
@@ -127,4 +131,48 @@ add_filter(
 
 		return $classi;
 	}
+);
+
+/**
+ * Nella pagina Podcast, se è stata impostata un'immagine in evidenza, il
+ * blocco Galleria diventa il banner in cima a innesto sulla fascia blu.
+ * Senza immagine in evidenza resta la galleria inserita a mano.
+ */
+add_filter(
+	'pre_render_block',
+	static function ( $pre, array $blocco ) {
+		if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return $pre;
+		}
+
+		if ( 'crescendo/galleria' !== ( $blocco['blockName'] ?? '' ) || ! is_page( 'podcast' ) || ! has_post_thumbnail() ) {
+			return $pre;
+		}
+
+		static $gia_fatto = false;
+
+		if ( $gia_fatto ) {
+			return $pre;
+		}
+
+		$gia_fatto   = true;
+		$modificato  = $blocco;
+		$attributi   = is_array( $blocco['attrs'] ?? null ) ? $blocco['attrs'] : array();
+		$attributi   = array_merge(
+			$attributi,
+			array(
+				'autoEvento' => true,
+				'statico'    => true,
+				'images'     => array(),
+				'className'  => 'crescendo-galleria--banner',
+			)
+		);
+		$modificato['attrs'] = $attributi;
+
+		$risultato = render_block( $modificato );
+		file_put_contents('/tmp/pod-debug.txt', json_encode(array('step'=>'after','len'=>strlen($risultato))) . "\n", FILE_APPEND);
+		return $risultato;
+	},
+	10,
+	2
 );

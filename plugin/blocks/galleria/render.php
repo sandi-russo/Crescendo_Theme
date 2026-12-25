@@ -87,6 +87,29 @@ if ( $crescendo_auto ) {
 	}
 }
 
+// Pagine senza evento corrente (es. Podcast): l'immagine in evidenza della
+// pagina diventa la copertina automatica del blocco.
+if ( $crescendo_auto && ! $crescendo_images && 'page' === get_post_type( $crescendo_post_id ) ) {
+	$crescendo_ids = array_merge(
+		array( (int) get_post_thumbnail_id( $crescendo_post_id ) ),
+		array_map( 'absint', (array) get_post_meta( $crescendo_post_id, '_crescendo_galleria', true ) )
+	);
+
+	foreach ( array_values( array_unique( array_filter( $crescendo_ids ) ) ) as $crescendo_id ) {
+		$crescendo_url = wp_get_attachment_image_url( $crescendo_id, 'large' );
+
+		if ( ! $crescendo_url ) {
+			continue;
+		}
+
+		$crescendo_images[] = array(
+			'id'  => $crescendo_id,
+			'url' => $crescendo_url,
+			'alt' => (string) get_post_meta( $crescendo_id, '_wp_attachment_image_alt', true ),
+		);
+	}
+}
+
 if ( ! $crescendo_images ) {
 	return;
 }

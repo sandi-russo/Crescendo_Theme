@@ -3,7 +3,7 @@
  * Plugin Name:       Crescendo Core
  * Plugin URI:        https://crescendoaps.it/
  * Description:       Strumenti del sito Crescendo APS: dati dell'associazione, eventi, podcast, team, moduli e integrazioni. La grafica resta nel tema.
- * Version:           0.9.8
+ * Version:           0.9.9
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            Crescendo APS
@@ -19,7 +19,7 @@ declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CRESCENDO_VERSION', '0.9.8' );
+define( 'CRESCENDO_VERSION', '0.9.9' );
 define( 'CRESCENDO_PLUGIN_FILE', __FILE__ );
 define( 'CRESCENDO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CRESCENDO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

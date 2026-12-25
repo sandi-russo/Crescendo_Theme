@@ -6,7 +6,7 @@ blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
 - Tema: **Crescendo Gutenberg** `0.8.7`
-- Plugin: **Crescendo Core** `0.9.8`
+- Plugin: **Crescendo Core** `0.9.9`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -206,6 +206,9 @@ citazioni. Contenuto largo **1200 px**.
 - **Filtri in bacheca**: Iscrizioni si filtra per modulo con `crescendo_modulo`
   (il parametro `modulo` è una query var del tipo di contenuto e non funziona);
   Moduli si filtra per evento con `crescendo_evento`.
+- **Podcast**: se imposti l'immagine in evidenza della pagina Podcast,
+  questa diventa il banner a innesto sulla fascia blu al posto della galleria
+  manuale; senza immagine in evidenza resta la galleria inserita a mano.
 - **Moduli ed eventi**: il collegamento è a due vie (`_crescendo_modulo_id`
   sull'evento, `_crescendo_modulo_evento_id` sul modulo). Nome e slug del
   modulo vengono impostati una volta sola, poi restano modificabili a mano.
