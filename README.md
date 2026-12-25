@@ -5,8 +5,8 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.6`
-- Plugin: **Crescendo Core** `0.9.7`
+- Tema: **Crescendo Gutenberg** `0.8.7`
+- Plugin: **Crescendo Core** `0.9.8`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,

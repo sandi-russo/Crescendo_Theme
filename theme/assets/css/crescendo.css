@@ -10034,7 +10034,7 @@ body.home .crescendo-indice__all {
  * ---------------------------------------------------------------- */
 
 .single-partnership .crescendo-pagina__testo {
-    max-width: 50rem;
+    max-width: var(--wp--style--global--wide-size, 75rem);
     padding-block: var(--wp--preset--spacing--40);
 }
 
@@ -10096,8 +10096,8 @@ body.home .crescendo-indice__all {
 
 .editor-styles-wrapper.post-type-partnership .is-root-container > :where(:not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright)),
 .editor-styles-wrapper.post-type-partnership .is-root-container .wp-block-post-content {
-    max-width: 50rem;
-    margin-inline: auto;
+    max-width: none;
+    margin-inline: 0;
 }
 
 /* ---------------------------------------------------------------- *

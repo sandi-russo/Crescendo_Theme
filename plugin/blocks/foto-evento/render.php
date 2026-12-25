@@ -22,10 +22,14 @@ if ( 'evento' === $crescendo_tipo && function_exists( 'crescendo_evento_immagini
 		function_exists( 'crescendo_evento_copertina_id' ) ? crescendo_evento_copertina_id( $crescendo_post_id ) : 0
 	);
 } elseif ( 'partnership' === $crescendo_tipo ) {
-	$crescendo_ids = array_merge(
-		array( (int) get_post_thumbnail_id( $crescendo_post_id ) ),
-		array_map( 'absint', (array) get_post_meta( $crescendo_post_id, '_crescendo_galleria', true ) )
-	);
+	// L'immagine in evidenza è già il banner in cima: qui vanno solo le
+	// foto aggiuntive, così non compare due volte.
+	$crescendo_ids = array_map( 'absint', (array) get_post_meta( $crescendo_post_id, '_crescendo_galleria', true ) );
+
+	// Senza immagine in evidenza il banner usa la prima foto della galleria.
+	if ( (int) get_post_thumbnail_id( $crescendo_post_id ) <= 0 ) {
+		$crescendo_ids = array_slice( $crescendo_ids, 1 );
+	}
 
 	foreach ( array_values( array_unique( array_filter( $crescendo_ids ) ) ) as $crescendo_immagine_id ) {
 		if ( ! wp_get_attachment_image_url( $crescendo_immagine_id, 'large' ) ) {
