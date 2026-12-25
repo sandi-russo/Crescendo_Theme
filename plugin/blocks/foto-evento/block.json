@@ -2,10 +2,10 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "crescendo/foto-evento",
-  "title": "Foto evento (fila da 3)",
+  "title": "Foto in fila (da 3)",
   "category": "design",
   "icon": "format-gallery",
-  "description": "Le foto dell'evento in una fila uniforme di tre card 4:3.",
+  "description": "Le foto dell'evento o della partnership in una fila uniforme di tre card 4:3.",
   "textdomain": "crescendo",
   "attributes": {
     "titolo": {

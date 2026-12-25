@@ -11,17 +11,33 @@ declare( strict_types=1 );
 
 defined( 'ABSPATH' ) || exit;
 
-$crescendo_evento_id = (int) get_the_ID();
+$crescendo_post_id = (int) get_the_ID();
+$crescendo_tipo    = get_post_type( $crescendo_post_id );
+$crescendo_foto    = array();
 
-if ( 'evento' !== get_post_type( $crescendo_evento_id ) || ! function_exists( 'crescendo_evento_immagini' ) ) {
-	return;
+if ( 'evento' === $crescendo_tipo && function_exists( 'crescendo_evento_immagini' ) ) {
+	$crescendo_foto = crescendo_evento_immagini(
+		$crescendo_post_id,
+		'large',
+		function_exists( 'crescendo_evento_copertina_id' ) ? crescendo_evento_copertina_id( $crescendo_post_id ) : 0
+	);
+} elseif ( 'partnership' === $crescendo_tipo ) {
+	$crescendo_ids = array_merge(
+		array( (int) get_post_thumbnail_id( $crescendo_post_id ) ),
+		array_map( 'absint', (array) get_post_meta( $crescendo_post_id, '_crescendo_galleria', true ) )
+	);
+
+	foreach ( array_values( array_unique( array_filter( $crescendo_ids ) ) ) as $crescendo_immagine_id ) {
+		if ( ! wp_get_attachment_image_url( $crescendo_immagine_id, 'large' ) ) {
+			continue;
+		}
+
+		$crescendo_foto[] = array(
+			'id'  => $crescendo_immagine_id,
+			'alt' => (string) get_post_meta( $crescendo_immagine_id, '_wp_attachment_image_alt', true ),
+		);
+	}
 }
-
-$crescendo_foto = crescendo_evento_immagini(
-	$crescendo_evento_id,
-	'large',
-	function_exists( 'crescendo_evento_copertina_id' ) ? crescendo_evento_copertina_id( $crescendo_evento_id ) : 0
-);
 
 if ( ! $crescendo_foto ) {
 	return;

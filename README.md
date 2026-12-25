@@ -5,8 +5,8 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.5`
-- Plugin: **Crescendo Core** `0.9.6`
+- Tema: **Crescendo Gutenberg** `0.8.6`
+- Plugin: **Crescendo Core** `0.9.7`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -113,13 +113,14 @@ Tutti nella categoria **Crescendo**.
 | Famiglia — descrizione fissa | La descrizione della famiglia dell'evento corrente. |
 | Domande frequenti | Elenco di domande e risposte, gestito dal pannello. Le risposte accettano `*grassetto*` e `_corsivo_`. |
 | Piè di pagina | Footer navy con marchio, menu, contatti e dati dell'associazione. |
-| Foto evento (fila da 3) | Le foto dell'evento in una fila uniforme di tre card 4:3. |
+| Foto in fila (da 3) | Le foto dell'evento o della partnership in una fila uniforme di tre card 4:3. |
 | Galleria a dissolvenza | Slider a tutta larghezza con dissolvenza tra le foto. |
 | Hero | Prima schermata con video o immagine a tutta pagina e contenuto centrale. |
 | Incubatore | Testo di presentazione e mosaico di foto. |
 | Indice eventi | Elenco di eventi con immagine, data, titolo e luogo; può scorrere come carosello. |
 | Indice partnership | Elenco delle partnership con immagine, titolo e descrizione. |
 | Partnership in evidenza | Barra con data, titolo e freccia per la partnership corrente o scelta. |
+| Altre partnership | Righe con anno, data e titolo delle partnership precedenti. |
 | Indice podcast | Elenco automatico delle puntate, letto dal canale YouTube. |
 | Info evento + countdown | Data, luogo, quota e conto alla rovescia in due card affiancate. |
 | Link partnership | Pulsante verso il sito del partner. |
@@ -128,7 +129,7 @@ Tutti nella categoria **Crescendo**.
 | OnBoard | Sezione podcast: titolo, descrizione e l'ultima puntata. |
 | Recapiti | Scheda con email, indirizzo e social presi dalle impostazioni del sito. |
 | Sidebar evento | Info pratiche, countdown, iscrizione e risorse dell'evento. |
-| Team | Le schede dei membri: foto o iniziali, nome, ruolo e social. Stesso aspetto in home e nella pagina Team. |
+| Team | Le schede dei membri: foto o iniziali, nome e ruolo. Nella pagina Team un pulsante apre bio e social. |
 | Testata pagina | Banda colorata con il titolo della pagina o dell'archivio. |
 | Testo (Crescendo) | Testo con colore, misura, allineamento, interlinea, rientro e larghezza visibili nell'editor. |
 | Video (Crescendo) | Griglia di video con card, numero, titolo e pulsante play. |

@@ -27,6 +27,10 @@ $crescendo_social    = ! empty( $attributes['social'] );
 $crescendo_tutto  = is_page( 'team' ) || 0 === $crescendo_numero;
 $crescendo_limite = $crescendo_tutto ? -1 : $crescendo_numero;
 
+// Solo nella pagina Team la scheda si apre su bio e social: in home resta
+// essenziale (avatar, nome e ruolo).
+$crescendo_dettagli = is_page( 'team' );
+
 $crescendo_title_style = sprintf(
 	'color:var(--wp--preset--color--%1$s);font-size:var(--wp--preset--font-size--%2$s);line-height:1.1;',
 	esc_attr( (string) ( $attributes['titoloColor'] ?? 'ink-black' ) ),
@@ -132,7 +136,7 @@ $crescendo_empty_message = 'preferiti' === $crescendo_selezione
 					}
 
 					$crescendo_socials = array();
-					if ( $crescendo_social ) {
+					if ( $crescendo_dettagli && $crescendo_social ) {
 						foreach ( crescendo_team_social_networks() as $crescendo_slug => $crescendo_label ) {
 							$crescendo_url = esc_url( (string) get_post_meta( $crescendo_membro->ID, '_crescendo_membro_' . $crescendo_slug, true ) );
 							if ( '' !== $crescendo_url ) {
@@ -160,25 +164,38 @@ $crescendo_empty_message = 'preferiti' === $crescendo_selezione
 							</div>
 						</div>
 
-						<?php if ( '' !== $crescendo_bio ) : ?>
-							<p class="crescendo-team-card__bio"><?php echo esc_html( $crescendo_bio ); ?></p>
-						<?php endif; ?>
+						<?php if ( $crescendo_dettagli && ( '' !== $crescendo_bio || $crescendo_socials ) ) : ?>
+							<details class="crescendo-team-card__details">
+								<summary>
+									<span class="crescendo-team-card__label-apri"><?php esc_html_e( 'Mostra più dettagli', 'crescendo' ); ?></span>
+									<span class="crescendo-team-card__label-chiudi"><?php esc_html_e( 'Nascondi dettagli', 'crescendo' ); ?></span>
+									<span class="crescendo-team-card__arrow" aria-hidden="true">
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+									</span>
+								</summary>
+								<div class="crescendo-team-card__extra">
+									<?php if ( '' !== $crescendo_bio ) : ?>
+										<p class="crescendo-team-card__bio"><?php echo esc_html( $crescendo_bio ); ?></p>
+									<?php endif; ?>
 
-						<?php if ( $crescendo_socials ) : ?>
-							<ul class="crescendo-team-card__social" aria-label="<?php echo esc_attr( sprintf( /* translators: nome del membro */ __( 'Social di %s', 'crescendo' ), $crescendo_full_name ) ); ?>">
-								<?php foreach ( $crescendo_socials as $crescendo_slug => $crescendo_social_data ) : ?>
-									<li>
-										<a
-											href="<?php echo esc_url( $crescendo_social_data['url'] ); ?>"
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label="<?php echo esc_attr( sprintf( /* translators: 1: rete social, 2: nome del membro */ __( '%1$s di %2$s (si apre in una nuova finestra)', 'crescendo' ), $crescendo_social_data['label'], $crescendo_full_name ) ); ?>"
-										>
-											<?php echo crescendo_team_social_icon( $crescendo_slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-										</a>
-									</li>
-								<?php endforeach; ?>
-							</ul>
+									<?php if ( $crescendo_socials ) : ?>
+										<ul class="crescendo-team-card__social" aria-label="<?php echo esc_attr( sprintf( /* translators: nome del membro */ __( 'Social di %s', 'crescendo' ), $crescendo_full_name ) ); ?>">
+											<?php foreach ( $crescendo_socials as $crescendo_slug => $crescendo_social_data ) : ?>
+												<li>
+													<a
+														href="<?php echo esc_url( $crescendo_social_data['url'] ); ?>"
+														target="_blank"
+														rel="noopener noreferrer"
+														aria-label="<?php echo esc_attr( sprintf( /* translators: 1: rete social, 2: nome del membro */ __( '%1$s di %2$s (si apre in una nuova finestra)', 'crescendo' ), $crescendo_social_data['label'], $crescendo_full_name ) ); ?>"
+													>
+														<?php echo crescendo_team_social_icon( $crescendo_slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+													</a>
+												</li>
+											<?php endforeach; ?>
+										</ul>
+									<?php endif; ?>
+								</div>
+							</details>
 						<?php endif; ?>
 					</article>
 				<?php endforeach; ?>

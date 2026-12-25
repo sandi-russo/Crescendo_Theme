@@ -248,6 +248,29 @@ function crescendo_partnership_conclusa( int $post_id ): bool {
 }
 
 /**
+ * Intervallo di date leggibile della partnership.
+ *
+ * @param int $post_id ID.
+ * @return string
+ */
+function crescendo_partnership_data_range( int $post_id ): string {
+	$inizio = crescendo_partnership_data( $post_id );
+
+	if ( '' === $inizio ) {
+		return '';
+	}
+
+	$testo = date_i18n( 'd/m/Y', (int) strtotime( $inizio ) );
+	$fine  = (string) get_post_meta( $post_id, '_crescendo_data_fine', true );
+
+	if ( '' !== $fine && $fine !== $inizio ) {
+		$testo .= ' — ' . date_i18n( 'd/m/Y', (int) strtotime( $fine ) );
+	}
+
+	return $testo;
+}
+
+/**
  * Anno della partnership, per etichette e ordinamento.
  *
  * @param int $post_id ID.

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function (): void {
-		$blocks = array( 'hero', 'incubatore', 'testo', 'numeri', 'aree', 'citazione', 'faq', 'biglietto', 'indice-eventi', 'eventi-principali', 'calendario', 'dettagli-evento', 'onboard', 'team', 'dona', 'testata', 'galleria', 'attivita', 'countdown', 'info-evento', 'chiusura', 'edizioni', 'modulo', 'donazione', 'footer', 'indice-podcast', 'recapiti', 'copia-cf', 'indice-partnership', 'link-partner', 'famiglia', 'sidebar-evento', 'foto-evento', 'tutorial', 'partnership-evidenza' );
+		$blocks = array( 'hero', 'incubatore', 'testo', 'numeri', 'aree', 'citazione', 'faq', 'biglietto', 'indice-eventi', 'eventi-principali', 'calendario', 'dettagli-evento', 'onboard', 'team', 'dona', 'testata', 'galleria', 'attivita', 'countdown', 'info-evento', 'chiusura', 'edizioni', 'modulo', 'donazione', 'footer', 'indice-podcast', 'recapiti', 'copia-cf', 'indice-partnership', 'link-partner', 'famiglia', 'sidebar-evento', 'foto-evento', 'tutorial', 'partnership-evidenza', 'partnership-precedenti' );
 
 		foreach ( $blocks as $block ) {
 			$path = CRESCENDO_PLUGIN_DIR . 'blocks/' . $block;
@@ -97,6 +97,7 @@ function crescendo_larghezza_default(): array {
 		'crescendo/foto-evento'       => false,
 		'crescendo/tutorial'          => true,
 		'crescendo/partnership-evidenza' => true,
+		'crescendo/partnership-precedenti' => false,
 	);
 }
 
