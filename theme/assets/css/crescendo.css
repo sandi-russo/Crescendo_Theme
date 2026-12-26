@@ -23,6 +23,136 @@ textarea:focus:not(:focus-visible),
        il primo elemento sticky è il wrapper del template part. */
     --navbar-admin-bar-offset: 32px;
     --navbar-admin-bar-offset-mobile: 46px;
+
+    /* Colonna unica del sito, derivata da theme.json: tutte le sezioni,
+       i testi e la navbar condividono la stessa misura e lo stesso margine. */
+    --crescendo-site-width: var(--wp--style--global--wide-size, 68.75rem);
+    --crescendo-gutter: var(--wp--preset--spacing--40);
+    --crescendo-column: min(var(--crescendo-site-width), calc(100% - 2 * var(--crescendo-gutter)));
+    --crescendo-side: 23.75rem;
+}
+
+/* Dentro una colonna già centrata il margine laterale è già stato applicato
+   dal contenitore: non va sottratto una seconda volta. */
+body:not(.home) .wp-block-post-content,
+.crescendo-evento-main,
+.crescendo-evento-side {
+    --crescendo-gutter: 0px;
+}
+
+/* Dentro una colonna già allineata il margine laterale non va sottratto
+   una seconda volta: i figli occupano tutta la colonna del genitore. */
+:where(
+    .crescendo-hero__inner,
+    .crescendo-incubatore__inner,
+    .crescendo-numeri__inner,
+    .crescendo-aree__inner,
+    .crescendo-indice__track,
+    .crescendo-indice__empty,
+    .crescendo-indice__title,
+    .crescendo-indice__nav,
+    .crescendo-indice__desc,
+    .crescendo-indice__filtri,
+    .crescendo-partner-link__inner,
+    .crescendo-partner-link__empty,
+    .crescendo-dettagli,
+    .crescendo-aree__intro,
+    .crescendo-onboard__inner,
+    .crescendo-team-section__inner,
+    .crescendo-pull__inner,
+    .crescendo-dona__inner,
+    .crescendo-faq__inner,
+    .crescendo-testata__inner,
+    .crescendo-testata__main,
+    .crescendo-attivita__inner,
+    .crescendo-principali__title,
+    .crescendo-principali__desc,
+    .crescendo-principali__track,
+    .crescendo-principali__nav,
+    .crescendo-calendario__title,
+    .crescendo-calendario__desc,
+    .crescendo-calendario__inner,
+    .crescendo-footer__inner,
+    .crescendo-podcast__inner,
+    .crescendo-contatti__layout,
+    .crescendo-errore__inner,
+    .crescendo-errore__nav,
+    .crescendo-pagina__testo,
+    .crescendo-countdown,
+    .crescendo-tutorial__inner,
+    .crescendo-partnership-evidenza__inner,
+    .partnership-precedenti,
+    .crescendo-partnership-precedenti,
+    .crescendo-evento-layout,
+    .crescendo-foto,
+    .crescendo-podcast__intro,
+    .crescendo-team__join,
+    .crescendo-modulo__card,
+    .crescendo-navbar__bar,
+    .crescendo-edizioni
+) *,
+body:not(.home) .wp-block-post-content *,
+.crescendo-evento-main *,
+.crescendo-evento-side * {
+    --crescendo-column: min(var(--crescendo-site-width), 100%);
+}
+
+/* Un'unica regola per la colonna di contenuto: nessun subscription è più
+   larga o più stretta di un'altra, su nessuna pagina. */
+:where(
+    .crescendo-hero__inner,
+    .crescendo-incubatore__inner,
+    .crescendo-numeri__inner,
+    .crescendo-aree__inner,
+    .crescendo-indice__track,
+    .crescendo-indice__empty,
+    .crescendo-indice__title,
+    .crescendo-indice__nav,
+    .crescendo-indice__desc,
+    .crescendo-indice__filtri,
+    .crescendo-partner-link__inner,
+    .crescendo-partner-link__empty,
+    .crescendo-dettagli,
+    .crescendo-aree__intro,
+    .crescendo-onboard__inner,
+    .crescendo-team-section__inner,
+    .crescendo-pull__inner,
+    .crescendo-dona__inner,
+    .crescendo-faq__inner,
+    .crescendo-testata__inner,
+    .crescendo-testata__main,
+    .crescendo-attivita__inner,
+    .crescendo-principali__title,
+    .crescendo-principali__desc,
+    .crescendo-principali__track,
+    .crescendo-principali__nav,
+    .crescendo-calendario__title,
+    .crescendo-calendario__desc,
+    .crescendo-calendario__inner,
+    .crescendo-footer__inner,
+    .crescendo-podcast__inner,
+    .crescendo-contatti__layout,
+    .crescendo-errore__inner,
+    .crescendo-errore__nav,
+    .crescendo-pagina__testo,
+    .crescendo-countdown,
+    .crescendo-tutorial__inner,
+    .crescendo-partnership-evidenza__inner,
+    .partnership-precedenti,
+    .crescendo-partnership-precedenti,
+    .crescendo-evento-layout,
+    .crescendo-foto,
+    .crescendo-podcast__intro,
+    .crescendo-team__join,
+    .crescendo-modulo__card,
+    .crescendo-navbar__bar,
+    .crescendo-edizioni
+) {
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
 }
 
 .crescendo-navbar {
@@ -52,9 +182,7 @@ header.crescendo-navbar {
 .crescendo-navbar__bar {
     position: relative;
     isolation: isolate;
-    max-width: min(var(--wp--custom--nav-width), calc(100% - (2 * var(--wp--preset--spacing--40))));
     min-height: 3.75rem;
-    margin-inline: auto;
     padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
     border: var(--wp--custom--border--card);
     border-radius: var(--wp--preset--border-radius--pill);
@@ -291,9 +419,6 @@ body.home .wp-site-blocks > main {
     align-items: center;
     gap: var(--crescendo-hero-title-gap, 12px);
     width: 100%;
-    max-width: var(--wp--style--global--content-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
     text-align: center;
 }
 
@@ -304,11 +429,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-incubatore__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-incubatore__inner {}
 
 .crescendo-incubatore__text {
     max-width: 100%;
@@ -434,11 +555,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-numeri__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-numeri__inner {}
 
 .crescendo-numeri__title {
     margin: 0 0 var(--wp--custom--section-head-gap);
@@ -516,11 +633,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-aree__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-aree__inner {}
 
 .crescendo-aree__title {
     margin: 0 0 var(--wp--custom--section-head-gap);
@@ -586,11 +699,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-indice__track {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-indice__track {}
 
 .is-carosello .crescendo-indice__track {
     display: grid;
@@ -646,11 +755,7 @@ body.home .wp-site-blocks > main {
     }
 }
 
-.crescendo-indice__empty {
-    max-width: var(--wp--style--global--content-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-indice__empty {}
 
 .crescendo-card {
     scroll-snap-align: start;
@@ -697,11 +802,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--preset--spacing--40);
 }
 
-.crescendo-partner-link__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-partner-link__inner {}
 
 .crescendo-partner-link__cta {
     display: inline-flex;
@@ -730,9 +831,6 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-partner-link__empty {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--small);
     color: color-mix(in srgb, var(--wp--preset--color--ink-black) 70%, transparent);
@@ -782,9 +880,6 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-dettagli {
-    max-width: var(--wp--style--global--content-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
     padding-block: var(--wp--preset--spacing--50);
 }
 
@@ -852,7 +947,6 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-aree__intro {
-    max-width: var(--wp--style--global--content-size, 68.75rem);
     margin: 0 0 var(--wp--preset--spacing--50);
     line-height: 1.6;
 }
@@ -874,9 +968,7 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-indice__title {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--custom--section-head-gap);
-    padding-inline: var(--wp--preset--spacing--40);
     line-height: 1.1;
 }
 
@@ -884,9 +976,7 @@ body.home .wp-site-blocks > main {
     display: flex;
     justify-content: flex-end;
     gap: var(--wp--preset--spacing--20);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--preset--spacing--30);
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 .crescendo-indice__arrow {
@@ -955,9 +1045,7 @@ body.home .wp-site-blocks > main {
     letter-spacing: 0.08em;
 }
 
-.crescendo-indice__track {
-    padding-inline: var(--wp--preset--spacing--50);
-}
+.crescendo-indice__track {}
 
 .crescendo-indice__title,
 .crescendo-indice__nav {
@@ -965,9 +1053,7 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-indice__desc {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--preset--spacing--50);
-    padding-inline: var(--wp--preset--spacing--50);
     line-height: 1.6;
 }
 
@@ -986,7 +1072,7 @@ body.home .wp-site-blocks > main {
 }
 
 .is-carosello .crescendo-indice__track {
-    scroll-padding-inline: var(--wp--preset--spacing--50);
+    scroll-padding-inline: 0;
 }
 
 .crescendo-card {
@@ -1470,9 +1556,8 @@ body.home .wp-site-blocks > main {
 @media (max-width: 48rem) {
     .is-carosello .crescendo-indice__track {
         grid-auto-columns: 84%;
-        padding-inline: var(--wp--preset--spacing--30);
-        padding-inline-end: var(--wp--preset--spacing--40);
-        scroll-padding-inline: var(--wp--preset--spacing--30);
+        padding-inline: 0;
+        scroll-padding-inline: 0;
     }
 }
 
@@ -1565,9 +1650,8 @@ body.home .wp-site-blocks > main {
     .is-carosello.is-cards-3 .crescendo-indice__track,
     .is-carosello.is-cards-4 .crescendo-indice__track {
         grid-auto-columns: calc((100% - var(--wp--preset--spacing--40)) / 2.25);
-        padding-inline: var(--wp--preset--spacing--40);
-        padding-inline-end: var(--wp--preset--spacing--50);
-        scroll-padding-inline: var(--wp--preset--spacing--40);
+        padding-inline: 0;
+        scroll-padding-inline: 0;
     }
 }
 
@@ -1584,14 +1668,9 @@ body.home .wp-site-blocks > main {
     color: var(--wp--preset--color--podcast-orange);
 }
 
-.crescendo-onboard__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-onboard__inner {}
 
 .crescendo-onboard__head {
-    max-width: 60rem;
 }
 
 .crescendo-onboard__title {
@@ -1649,7 +1728,6 @@ body.home .wp-site-blocks > main {
 
 .crescendo-onboard__content {
     min-width: 0;
-    max-width: 60rem;
 }
 
 .crescendo-onboard__episode-title {
@@ -1741,14 +1819,9 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-team-section__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-team-section__inner {}
 
 .crescendo-team-section__head {
-    max-width: 60rem;
     margin: 0 0 var(--wp--preset--spacing--50);
 }
 
@@ -1936,14 +2009,9 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-pull__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-pull__inner {}
 
 .crescendo-pull__quote {
-    max-width: 52rem;
     margin: 0;
     padding: 0 0 0 var(--wp--preset--spacing--40);
     border: 0;
@@ -1987,9 +2055,6 @@ body.home .wp-site-blocks > main {
     align-items: center;
     justify-content: center;
     gap: clamp(2rem, 6vw, 5rem);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 .crescendo-dona__mark {
@@ -2141,11 +2206,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-faq__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-faq__inner {}
 
 .crescendo-faq__title {
     margin: 0 0 var(--wp--preset--spacing--20);
@@ -2248,7 +2309,6 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-faq__item p {
-    max-width: 60ch;
     margin: var(--wp--preset--spacing--30) 0 0;
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--medium);
@@ -2292,7 +2352,9 @@ body.home .wp-site-blocks > main {
 .single-evento .crescendo-pagina__testo,
 .single-partnership .crescendo-pagina__testo,
 .crescendo-pagina-madre .crescendo-pagina__testo {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
 }
 
 /* Il giallo risale fino alla cima della pagina, dietro la navbar. */
@@ -2310,14 +2372,9 @@ body.home .wp-site-blocks > main {
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--wp--preset--spacing--50);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
-.crescendo-testata__main {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-}
+.crescendo-testata__main {}
 
 .crescendo-testata__badges {
     display: flex;
@@ -2388,9 +2445,10 @@ body.home .wp-site-blocks > main {
 /* Temporaneo: contenitori delle pagine non ancora ricostruite. */
 .wp-block-post-content .crescendo-wide,
 .wp-block-post-content .crescendo-wrap {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 /* ---------------------------------------------------------------- *
@@ -2423,8 +2481,9 @@ body.home .wp-site-blocks > main {
 
 /* Dentro il contenuto pagina la galleria sta nella stessa colonna del testo. */
 .entry-content .crescendo-galleria:not(.alignfull) {
-    width: 100%;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
 }
 
 /* Logo dell'evento: filigrana in basso a sinistra, su tutte le foto. */
@@ -2616,9 +2675,7 @@ body.home .wp-site-blocks > main {
 
 /* Contenitore testi delle pagine interne */
 .crescendo-pagina__testo {
-    max-width: var(--wp--style--global--content-size, 68.75rem);
-    margin-inline: auto;
-    padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+    padding-block: var(--wp--preset--spacing--60);
 }
 
 .crescendo-pagina__testo p {
@@ -2644,11 +2701,7 @@ body.home .wp-site-blocks > main {
     padding-block: var(--wp--preset--spacing--50);
 }
 
-.crescendo-attivita__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-attivita__inner {}
 
 .crescendo-attivita__title {
     margin: 0 0 var(--wp--preset--spacing--40);
@@ -2743,15 +2796,12 @@ body.home .wp-site-blocks > main {
  * ---------------------------------------------------------------- */
 
 .crescendo-countdown {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
     padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
 }
 
 .crescendo-countdown__inner {
-    max-width: 46rem;
     margin-inline: 0;
-    padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+    padding-block: var(--wp--preset--spacing--50);
     border: var(--wp--custom--border--card);
     border-radius: var(--wp--preset--border-radius--large);
     background: color-mix(in srgb, var(--wp--preset--color--soft-peach) 10%, var(--wp--preset--color--off-white));
@@ -2860,9 +2910,11 @@ body.home .wp-site-blocks > main {
  * ---------------------------------------------------------------- */
 
 .crescendo-info-evento {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+    padding-block: var(--wp--preset--spacing--50);
 }
 
 .crescendo-info-evento__grid {
@@ -2965,9 +3017,10 @@ body.home .wp-site-blocks > main {
 /* Anteprima nell'editor: la card dati non è disponibile. */
 .crescendo-info-evento--anteprima {
     box-sizing: border-box;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+    padding-block: var(--wp--preset--spacing--50);
 }
 
 .crescendo-info-evento__anteprima-testo {
@@ -2985,7 +3038,8 @@ body.home .wp-site-blocks > main {
 /* Descrizione fissa della famiglia: stessa colonna del testo evento. */
 .crescendo-famiglia-descrizione {
     box-sizing: border-box;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
     padding: var(--wp--preset--spacing--40);
     font-family: var(--wp--preset--font-family--poppins);
@@ -3064,7 +3118,6 @@ body.home .wp-site-blocks > main {
 
 .crescendo-chiusura--chiusa .crescendo-chiusura__inner {
     box-sizing: border-box;
-    max-width: 47.5rem;
     margin-inline: auto;
     padding: 1.4rem 1.6rem;
     border: 1px solid color-mix(in srgb, var(--wp--preset--color--crimson-red) 22%, transparent);
@@ -3162,9 +3215,11 @@ body.home .wp-site-blocks > main {
  * ---------------------------------------------------------------- */
 
 .crescendo-chiusura {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding: var(--wp--custom--section-padding) var(--wp--preset--spacing--40);
+    padding: var(--wp--custom--section-padding) 0;
 }
 
 .crescendo-chiusura__box {
@@ -3268,9 +3323,7 @@ body.home .wp-site-blocks > main {
  * ---------------------------------------------------------------- */
 
 .crescendo-edizioni {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+    padding-block: var(--wp--preset--spacing--50);
 }
 
 .crescendo-edizioni__title {
@@ -3280,7 +3333,6 @@ body.home .wp-site-blocks > main {
 }
 
 .crescendo-edizioni__intro {
-    max-width: 60ch;
     margin: 0 0 var(--wp--preset--spacing--40);
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--medium);
@@ -3415,8 +3467,6 @@ body.home .wp-site-blocks > main {
 .crescendo-modulo__card {
 	box-sizing: border-box;
 	width: 100%;
-	max-width: var(--wp--style--global--wide-size, 68.75rem);
-	margin-inline: auto;
 	padding: var(--wp--preset--spacing--50);
 	border: var(--wp--custom--border--card);
 	border-top: 4px solid var(--wp--preset--color--crimson-red);
@@ -3678,7 +3728,6 @@ textarea.crescendo-modulo__input {
 
 .crescendo-modulo__placeholder,
 .crescendo-modulo__empty {
-	max-width: 47.5rem;
 	margin-inline: auto;
 	padding: var(--wp--preset--spacing--40);
 	border: 1px dashed color-mix(in srgb, var(--wp--preset--color--ink-black) 25%, transparent);
@@ -3754,7 +3803,6 @@ textarea.crescendo-modulo__input {
 
 .single-modulo .wp-block-post-content {
 	box-sizing: border-box;
-	max-width: 47.5rem;
 	margin-inline: auto;
 	padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--50) 0;
 }
@@ -3805,16 +3853,12 @@ textarea.crescendo-modulo__input {
 }
 
 .crescendo-principali__title {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--custom--section-head-gap);
-    padding-inline: var(--wp--preset--spacing--50);
     line-height: 1.1;
 }
 
 .crescendo-principali__desc {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--preset--spacing--50);
-    padding-inline: var(--wp--preset--spacing--50);
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--medium);
     line-height: 1.6;
@@ -3823,9 +3867,8 @@ textarea.crescendo-modulo__input {
 .crescendo-principali__track {
     display: grid;
     gap: var(--wp--preset--spacing--50);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto;
-    padding: 0 var(--wp--preset--spacing--50);
+    padding: 0;
     list-style: none;
 }
 
@@ -3927,26 +3970,18 @@ textarea.crescendo-modulo__input {
 }
 
 .crescendo-calendario__title {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--custom--section-head-gap);
-    padding-inline: var(--wp--preset--spacing--50);
     line-height: 1.1;
 }
 
 .crescendo-calendario__desc {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--preset--spacing--50);
-    padding-inline: var(--wp--preset--spacing--50);
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--medium);
     line-height: 1.6;
 }
 
-.crescendo-calendario__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--50);
-}
+.crescendo-calendario__inner {}
 
 .crescendo-calendario__head {
     display: grid;
@@ -4287,9 +4322,7 @@ textarea.crescendo-modulo__input {
  * Rifiniture eventi: testata, calendario a card, card pulite
  * ---------------------------------------------------------------- */
 
-.crescendo-testata__inner {
-    padding-inline: var(--wp--preset--spacing--50);
-}
+.crescendo-testata__inner {}
 
 .crescendo-testata__desc {
     flex-basis: 100%;
@@ -4305,9 +4338,7 @@ textarea.crescendo-modulo__input {
 }
 
 /* Il calendario diventa una card, come le altre sezioni. */
-.crescendo-calendario__inner {
-    padding-inline: var(--wp--preset--spacing--50);
-}
+.crescendo-calendario__inner {}
 
 .crescendo-calendario__card {
     padding: var(--wp--preset--spacing--50);
@@ -4432,9 +4463,7 @@ textarea.crescendo-modulo__input {
     display: flex;
     flex-wrap: wrap;
     gap: var(--wp--preset--spacing--20);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--preset--spacing--40);
-    padding-inline: var(--wp--preset--spacing--50);
 }
 
 .crescendo-indice__filtro {
@@ -4470,9 +4499,7 @@ textarea.crescendo-modulo__input {
 }
 
 @media (max-width: 48rem) {
-    .crescendo-indice__filtri {
-        padding-inline: var(--wp--preset--spacing--50);
-    }
+    .crescendo-indice__filtri {    }
 
     .crescendo-indice__filtro {
         min-height: 2.25rem;
@@ -4529,9 +4556,7 @@ textarea.crescendo-modulo__input {
     display: flex;
     justify-content: flex-end;
     gap: var(--wp--preset--spacing--20);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: 0 auto var(--wp--preset--spacing--20);
-    padding-inline: var(--wp--preset--spacing--50);
 }
 
 .crescendo-principali__arrow {
@@ -4569,7 +4594,7 @@ textarea.crescendo-modulo__input {
     grid-auto-columns: calc((100% - 2 * var(--wp--preset--spacing--50)) / 3.25);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--wp--preset--spacing--50);
+    scroll-padding-inline: 0;
     padding-block-end: var(--wp--preset--spacing--30);
     scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4.5%, #000 94%, transparent 100%);
@@ -5090,9 +5115,6 @@ textarea.crescendo-modulo__input {
     display: flex;
     flex-direction: column;
     gap: var(--wp--preset--spacing--50);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--50);
 }
 
 .crescendo-footer__brand {
@@ -5240,11 +5262,7 @@ textarea.crescendo-modulo__input {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-podcast__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--50);
-}
+.crescendo-podcast__inner {}
 
 .crescendo-podcast__title {
     margin: 0 0 var(--wp--preset--spacing--50);
@@ -5531,9 +5549,7 @@ textarea.crescendo-modulo__input {
 }
 
 @media (max-width: 47.99rem) {
-    .crescendo-podcast__inner {
-        padding-inline: var(--wp--preset--spacing--40);
-    }
+    .crescendo-podcast__inner {    }
 
     .crescendo-podcast__track {
         grid-auto-columns: 84%;
@@ -5562,13 +5578,9 @@ textarea.crescendo-modulo__input {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: var(--wp--preset--spacing--60);
     align-items: start;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 .crescendo-contatti__copy {
-    max-width: 34rem;
 }
 
 .crescendo-contatti__title {
@@ -5809,13 +5821,9 @@ body.error404 main + .wp-block-template-part {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--wp--preset--spacing--60);
     align-items: center;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 .crescendo-errore__copy {
-    max-width: 40rem;
 }
 
 .crescendo-errore__eyebrow {
@@ -5839,7 +5847,6 @@ body.error404 main + .wp-block-template-part {
 }
 
 .crescendo-errore__lead {
-    max-width: 34rem;
     margin: 0;
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--large);
@@ -5899,9 +5906,8 @@ body.error404 main + .wp-block-template-part {
 }
 
 .crescendo-errore__nav {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: var(--wp--preset--spacing--60) auto 0;
-    padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40) 0;
+    padding: var(--wp--preset--spacing--50) 0 0;
     border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--ink-black) 18%, transparent);
 }
 
@@ -6382,7 +6388,9 @@ html[data-crescendo-allineamento="sinistra"] .crescendo-pagina__testo p {
 .crescendo-onboard__card {
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
     margin: 0 auto;
 }
 
@@ -6724,9 +6732,9 @@ img {
 .editor-styles-wrapper .editor-post-title,
 .editor-styles-wrapper .wp-block-post-title {
     box-sizing: border-box;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 /* I blocchi a tutta larghezza restano a filo del canvas. */
@@ -6755,9 +6763,9 @@ img {
 .editor-styles-wrapper.post-type-evento .wp-block-post-title,
 .editor-styles-wrapper.post-type-evento .is-root-container {
     box-sizing: border-box;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 /*
@@ -6815,7 +6823,7 @@ body:is(.single-evento, .single-partnership) {
 
 :is(.single-evento, .single-partnership) .crescendo-testata--editoriale .crescendo-testata__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 23.75rem;
+    grid-template-columns: minmax(0, 1fr) var(--crescendo-side);
     gap: var(--wp--preset--spacing--50);
     row-gap: 0;
     align-items: end;
@@ -6892,7 +6900,6 @@ body:is(.single-evento, .single-partnership) {
 :is(.single-evento, .single-partnership) .crescendo-testata--editoriale .crescendo-testata__desc {
     grid-column: 1 / -1;
     grid-row: 3;
-    max-width: 40rem;
     margin: 16px 0 0;
     color: color-mix(in srgb, var(--wp--preset--color--off-white) 82%, transparent);
     font-size: 1.02rem;
@@ -6926,11 +6933,9 @@ body:is(.single-evento, .single-partnership) {
 .crescendo-evento-layout {
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 23.75rem;
+    grid-template-columns: minmax(0, 1fr) var(--crescendo-side);
     gap: var(--wp--preset--spacing--50);
     align-items: start;
-    width: min(calc(100% - 2 * var(--wp--preset--spacing--40)), var(--wp--style--global--wide-size, 68.75rem));
-    margin-inline: auto;
     padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
 }
 
@@ -7323,8 +7328,6 @@ body:is(.single-evento, .single-partnership) {
 /* 5. Foto: tre card uniformi 4:3, didascalia sotto. */
 .crescendo-foto {
     box-sizing: border-box;
-    width: min(calc(100% - 2 * var(--wp--preset--spacing--40)), var(--wp--style--global--wide-size, 68.75rem));
-    margin-inline: auto;
     padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
 }
 
@@ -7485,7 +7488,9 @@ body:is(.single-evento, .single-partnership) {
         position: static;
         order: -1;
         width: 100%;
-        max-width: var(--wp--style--global--wide-size, 68.75rem);
+        box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
         margin-inline: auto;
     }
 }
@@ -7881,12 +7886,10 @@ body:is(.single-evento, .single-partnership) {
     grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
     gap: var(--wp--preset--spacing--60);
     align-items: start;
-    width: min(var(--wp--style--global--wide-size, 68.75rem), calc(100% - 2 * var(--wp--preset--spacing--40)));
     margin: 0 auto var(--wp--preset--spacing--50);
 }
 
 .crescendo-podcast__intro-text {
-    max-width: 46rem;
     margin: 0;
     font-family: var(--wp--preset--font-family--poppins);
     font-size: 1.05rem;
@@ -7929,7 +7932,7 @@ body:is(.single-evento, .single-partnership) {
 /* 3. Il format diventa un riquadro dentro il crema, staccato dal footer. */
 .crescendo-podcast__box {
     box-sizing: border-box;
-    width: min(80rem, calc(100% - 2 * var(--wp--preset--spacing--50)));
+    width: var(--crescendo-column);
     margin: 0 auto var(--wp--preset--spacing--60);
     padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
     border-radius: var(--wp--preset--border-radius--large);
@@ -7938,9 +7941,7 @@ body:is(.single-evento, .single-partnership) {
 }
 
 .crescendo-podcast__inner {
-    max-width: none;
     margin: 0;
-    padding-inline: 0;
 }
 
 /* 4. Tre card esatte, controllo "Mostra tutte" accanto alle frecce. */
@@ -8049,7 +8050,7 @@ body:is(.single-evento, .single-partnership) {
     }
 
     .crescendo-podcast__box {
-        width: calc(100% - 2 * var(--wp--preset--spacing--40));
+        width: var(--crescendo-column);
         padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
         border-radius: var(--wp--custom--event-radius-lg);
         margin-bottom: var(--wp--preset--spacing--60);
@@ -8464,7 +8465,6 @@ body:is(.single-evento, .single-partnership) {
     align-items: center;
     justify-content: space-between;
     gap: var(--wp--preset--spacing--50);
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
     margin: var(--wp--preset--spacing--60) auto 0;
     padding: 36px 40px;
     border: 1px solid color-mix(in srgb, var(--wp--preset--color--event-navy) 12%, transparent);
@@ -8473,7 +8473,6 @@ body:is(.single-evento, .single-partnership) {
 }
 
 .crescendo-team__join > .wp-block-group:first-child {
-    max-width: 44rem;
 }
 
 .crescendo-team__join h2 {
@@ -8724,7 +8723,7 @@ body:is(.single-evento, .single-partnership) {
 
 @media (min-width: 80rem) {
     .crescendo-contatti-page .crescendo-contatti__layout {
-        grid-template-columns: minmax(0, 740fr) minmax(0, 420fr);
+        grid-template-columns: minmax(0, 1fr) var(--crescendo-side);
         gap: var(--wp--preset--spacing--50);
         padding-inline: 0;
     }
@@ -8889,7 +8888,7 @@ body:is(.single-evento, .single-partnership) {
 
 .crescendo-sostienici-page .crescendo-wide {
     display: grid;
-    grid-template-columns: minmax(0, 660fr) minmax(0, 500fr);
+    grid-template-columns: minmax(0, 1fr) var(--crescendo-side);
     gap: var(--wp--preset--spacing--50);
     align-items: start;
 }
@@ -9077,9 +9076,10 @@ body:is(.single-evento, .single-partnership) {
 
 .crescendo-sostienici-page .crescendo-wide {
     display: block;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 @media (min-width: 80rem) {
@@ -9352,9 +9352,6 @@ body.home .crescendo-onboard {
 }
 
 body.home .crescendo-onboard__inner {
-    box-sizing: border-box;
-    max-width: 80rem;
-    margin-inline: auto;
     padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
     border-radius: var(--wp--preset--border-radius--large);
     background: var(--wp--preset--color--podcast-black);
@@ -9363,8 +9360,8 @@ body.home .crescendo-onboard__inner {
 /* 5x1000: due colonne bilanciate */
 .crescendo-dona__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1fr) var(--crescendo-side);
+    gap: var(--wp--preset--spacing--50);
     align-items: center;
 }
 
@@ -9434,9 +9431,7 @@ body.home .crescendo-faq__item[open] > summary::after {
 
 /* Il box On Board resta dentro il crema anche a 1280. */
 body.home .crescendo-onboard__inner {
-    box-sizing: border-box;
-    width: min(80rem, calc(100% - 2 * var(--wp--preset--spacing--50)));
-    max-width: none;
+    width: var(--crescendo-column);
 }
 
 /* La card fiscale non deve sommare padding alla colonna. */
@@ -9719,9 +9714,6 @@ body.home .crescendo-indice__all {
 
 .crescendo-tutorial__inner {
     box-sizing: border-box;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
     container-type: inline-size;
 }
 
@@ -9738,7 +9730,6 @@ body.home .crescendo-indice__all {
 }
 
 .crescendo-tutorial__desc {
-    max-width: 46rem;
     margin: 0;
     font-family: var(--wp--preset--font-family--poppins);
     font-size: var(--wp--preset--font-size--medium);
@@ -9921,11 +9912,7 @@ body.home .crescendo-indice__all {
     padding-block: var(--wp--custom--section-padding);
 }
 
-.crescendo-partnership-evidenza__inner {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
-}
+.crescendo-partnership-evidenza__inner {}
 
 .crescendo-partnership-evidenza__bar {
     box-sizing: border-box;
@@ -10034,15 +10021,15 @@ body.home .crescendo-indice__all {
  * ---------------------------------------------------------------- */
 
 .single-partnership .crescendo-pagina__testo {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    box-sizing: border-box;
+    width: var(--crescendo-column);
+    max-width: none;
     padding-block: var(--wp--preset--spacing--40);
 }
 
 .partnership-precedenti,
 .crescendo-partnership-precedenti {
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
-    margin-inline: auto;
-    padding: var(--wp--custom--section-padding) var(--wp--preset--spacing--40);
+    padding-block: var(--wp--custom--section-padding);
 }
 
 .crescendo-partnership-precedenti__data {
@@ -10089,9 +10076,9 @@ body.home .crescendo-indice__all {
 .editor-styles-wrapper.post-type-partnership .is-root-container,
 .editor-styles-wrapper.post-type-partnership .wp-block-post-title {
     box-sizing: border-box;
-    max-width: var(--wp--style--global--wide-size, 68.75rem);
+    width: var(--crescendo-column);
+    max-width: none;
     margin-inline: auto;
-    padding-inline: var(--wp--preset--spacing--40);
 }
 
 .editor-styles-wrapper.post-type-partnership .is-root-container > :where(:not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright)),

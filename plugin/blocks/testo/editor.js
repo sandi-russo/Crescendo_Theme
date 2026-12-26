@@ -33,8 +33,8 @@
 		{ label: '64 px', value: '60' },
 	];
 	var WIDTHS = [
-		{ label: __( 'Testo (800px)', 'crescendo' ), value: 'content' },
-		{ label: __( 'Largo (1200px)', 'crescendo' ), value: 'wide' },
+		{ label: __( 'Colonna (1100px)', 'crescendo' ), value: 'content' },
+		{ label: __( 'Largo (1100px)', 'crescendo' ), value: 'wide' },
 		{ label: __( 'Tutta la larghezza', 'crescendo' ), value: 'full' },
 	];
 	var TAGS = [
@@ -54,8 +54,8 @@
 			var blockProps = blockEditor.useBlockProps( { className: 'crescendo-testo' } );
 
 			var widthMap = {
-				content: 'var(--wp--style--global--content-size, 50rem)',
-				wide: 'var(--wp--style--global--wide-size, 75rem)',
+				content: 'var(--wp--style--global--content-size, 68.75rem)',
+				wide: 'var(--wp--style--global--wide-size, 68.75rem)',
 				full: '100%',
 			};
 
@@ -143,7 +143,7 @@
 						} ),
 						el( components.SelectControl, {
 							label: __( 'Larghezza massima', 'crescendo' ),
-							help: __( 'Testo (800px) per la lettura; Largo per sezioni ampie.', 'crescendo' ),
+							help: __( 'Colonna e Largo condividono la larghezza del sito (1100 px); Tutta la larghezza esce dalla colonna.', 'crescendo' ),
 							value: attributes.maxWidth,
 							options: WIDTHS,
 							onChange: function ( value ) { setAttributes( { maxWidth: value } ); },

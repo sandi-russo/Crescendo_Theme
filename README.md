@@ -5,8 +5,8 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.8`
-- Plugin: **Crescendo Core** `0.9.9`
+- Tema: **Crescendo Gutenberg** `0.8.9`
+- Plugin: **Crescendo Core** `0.9.10`
 - WordPress 6.6+ · PHP 8.2+
 
 Questo repository contiene **solo codice**: nessun database, nessun contenuto,
@@ -153,7 +153,10 @@ I token sono in `theme/theme.json`: nel CSS si usano solo come
 
 Font: **Anton** per i titoli, **Poppins** per il testo, **EB Garamond** per le
 citazioni. Larghezza massima **1100 px** per testo, sezioni e navbar (`contentSize`,
-`wideSize` e `nav-width` in `theme.json`).
+`wideSize` e `nav-width` in `theme.json`); in `crescendo.css` una sola
+regola condivisa su token `--crescendo-site-width`, `--crescendo-gutter`,
+`--crescendo-column` e `--crescendo-side` allinea ogni sezione senza
+doppie spaziature.
 
 ---
 

@@ -49,8 +49,8 @@ if ( '0' !== $crescendo_space && '' !== $crescendo_space ) {
 }
 
 $crescendo_width_map = array(
-	'content' => 'var(--wp--style--global--content-size, 50rem)',
-	'wide'    => 'var(--wp--style--global--wide-size, 75rem)',
+	'content' => 'var(--wp--style--global--content-size, 68.75rem)',
+	'wide'    => 'var(--wp--style--global--wide-size, 68.75rem)',
 	'full'    => '100%',
 );
 $crescendo_max = $crescendo_width_map[ $crescendo_width ] ?? $crescendo_width_map['content'];

@@ -82,7 +82,7 @@
 						{ title: __( 'Larghezza', 'crescendo' ), initialOpen: false },
 						el( components.ToggleControl, {
 							label: __( 'A tutta larghezza', 'crescendo' ),
-							help: __( 'Se attivo, il blocco esce dal contenitore da 1200 px. Se spento resta nella colonna centrale.', 'crescendo' ),
+							help: __( 'Se attivo, il blocco esce dalla colonna da 1100 px. Se spento resta nella colonna centrale.', 'crescendo' ),
 							checked: !! full,
 							onChange: function ( value ) {
 								if ( isCrescendo ) {
