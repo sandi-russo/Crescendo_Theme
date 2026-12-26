@@ -31,9 +31,9 @@ textarea:focus:not(:focus-visible),
     --crescendo-column: min(var(--crescendo-site-width), calc(100% - 2 * var(--crescendo-gutter)));
     --crescendo-side: 23.75rem;
     --crescendo-header-height: 346px;
+    --crescendo-banner-inset: var(--wp--preset--spacing--60);
+    --crescendo-banner-protrusion: 46px;
     --crescendo-banner-gap: var(--wp--preset--spacing--50);
-    --crescendo-banner-overlap: 190px;
-    --crescendo-banner-protrusion: 138px;
 }
 
 /* Dentro una colonna già centrata il margine laterale è già stato applicato
@@ -93,8 +93,7 @@ body:not(.home) .wp-block-post-content,
     .crescendo-team__join,
     .crescendo-modulo__card,
     .crescendo-navbar__bar,
-    .crescendo-edizioni,
-    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria)
+    .crescendo-edizioni
 ) *,
 body:not(.home) .wp-block-post-content *,
 .crescendo-evento-main *,
@@ -103,118 +102,116 @@ body:not(.home) .wp-block-post-content *,
 }
 
 
-/* Header editoriale unico: 45% testo / 55% immagine 16:9, con la foto
-   che attraversa la fascia blu e sporge sotto. Valga per ogni pagina che
-   ha testata + galleria, senza regole per singola pagina. */
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) {
-    display: grid;
-    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-    column-gap: var(--wp--preset--spacing--50);
-    align-items: start;
-    grid-template-rows: minmax(calc(var(--crescendo-header-height) + var(--crescendo-banner-protrusion) + var(--crescendo-banner-gap)), auto);
-}
+/* Header editoriale unico: 45% testo / 55% immagine 16:9. La foto parte
+   alla stessa quota dell'eyebrow e sporge poco sotto la fascia blu.
+   Sotto 60rem si torna al banner storico, identico a prima. */
+@media (min-width: 60.01rem) {
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) {
+        box-sizing: border-box;
+        width: var(--crescendo-column);
+        max-width: none;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+        column-gap: var(--wp--preset--spacing--50);
+        align-items: start;
+        grid-template-rows: minmax(calc(var(--crescendo-header-height) + var(--crescendo-banner-protrusion) + var(--crescendo-banner-gap)), auto);
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > :not(.crescendo-testata, .crescendo-galleria) {
-    grid-column: 1 / -1;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > :not(.crescendo-testata, .crescendo-galleria) {
+        grid-column: 1 / -1;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata,
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-galleria {
-    grid-row: 1;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata,
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-galleria {
+        grid-row: 1;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata {
-    grid-column: 1 / -1;
-    box-sizing: border-box;
-    width: 100%;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: var(--crescendo-header-height);
-    padding: var(--wp--preset--spacing--50) 0;
-    margin-block-end: 0;
-    /* Il blu a tutta pagina è disegnato da ::before: il riquadro della
-       griglia non può coprire solo la colonna del testo. */
-    background-color: transparent !important;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata {
+        grid-column: 1 / -1;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: var(--crescendo-header-height);
+        padding: var(--crescendo-banner-inset) 0 var(--wp--preset--spacing--40);
+        /* Il blu a tutta pagina è disegnato da ::before: il riquadro della
+           griglia non può coprire solo la colonna del testo. */
+        background-color: transparent !important;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata::before {
-    inset: -12rem calc(50% - 50vw) 0;
-    background: var(--wp--preset--color--event-navy);
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata::before {
+        inset: -12rem calc(50% - 50vw) 0;
+        background: var(--wp--preset--color--event-navy);
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata > .crescendo-testata__inner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--wp--preset--spacing--30);
-    width: calc((100% - var(--wp--preset--spacing--50)) * 0.45);
-    margin-inline: 0;
-    padding-inline: 0;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata > .crescendo-testata__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--wp--preset--spacing--30);
+        width: calc((100% - var(--wp--preset--spacing--50)) * 0.45);
+        margin-inline: 0;
+        padding-inline: 0;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata .crescendo-testata__main {
-    display: block;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata .crescendo-testata__main {
+        display: block;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata .crescendo-testata__title {
-    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-    line-height: 1.02;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata .crescendo-testata__title {
+        font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+        line-height: 1.02;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata .crescendo-testata__badges {
-    grid-column: auto;
-    grid-row: auto;
-    align-self: flex-start;
-    justify-self: start;
-    margin: 0;
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata .crescendo-testata__badges {
+        grid-column: auto;
+        grid-row: auto;
+        align-self: flex-start;
+        justify-self: start;
+        margin: var(--wp--preset--spacing--40) 0 0;
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-galleria {
-    position: relative;
-    z-index: 1;
-    grid-column: 2;
-    align-self: end;
-    width: 100%;
-    margin-block: 0 var(--crescendo-banner-gap) !important;
-    border-radius: var(--wp--custom--event-radius-lg);
-}
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-galleria {
+        position: relative;
+        z-index: 1;
+        grid-column: 2;
+        align-self: start;
+        width: 100%;
+        margin-block: var(--crescendo-banner-inset) var(--crescendo-banner-gap) !important;
+        border-radius: var(--wp--custom--event-radius-lg);
+    }
 
-:is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) .crescendo-galleria__track {
-    width: 100%;
-    height: auto;
-    max-height: none;
-    aspect-ratio: 16 / 9;
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) .crescendo-galleria__track {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: 16 / 9;
+    }
 }
 
 @media (max-width: 60rem) {
     :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        --crescendo-header-height: auto;
-    }
-
-    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata {
-        width: 100%;
-        min-height: 0;
-        padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--70);
-        background-color: var(--wp--preset--color--event-navy) !important;
-    }
-
-    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata::before {
-        inset: -12rem 0 0 0;
-    }
-
-    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-testata > .crescendo-testata__inner {
-        width: 100%;
+        --crescendo-banner-overlap: 90px;
+        --crescendo-banner-gap: var(--wp--preset--spacing--40);
+        --crescendo-banner-height: 220px;
     }
 
     :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) > .crescendo-galleria {
-        width: var(--crescendo-column);
-        margin-block-start: -90px !important;
-        margin-block-end: var(--wp--preset--spacing--40) !important;
+        position: relative;
+        z-index: 1;
+        margin-block-start: calc(-1 * var(--crescendo-banner-overlap)) !important;
+        margin-block-end: var(--crescendo-banner-gap) !important;
+        border-radius: var(--wp--custom--event-radius-lg);
+    }
+
+    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria) .crescendo-galleria__track {
+        width: 100%;
+        height: var(--crescendo-banner-height);
+        max-height: none;
+        aspect-ratio: auto;
     }
 }
 
@@ -267,8 +264,7 @@ body:not(.home) .wp-block-post-content *,
     .crescendo-team__join,
     .crescendo-modulo__card,
     .crescendo-navbar__bar,
-    .crescendo-edizioni,
-    :is(main, .entry-content):has(> .crescendo-testata + .crescendo-galleria)
+    .crescendo-edizioni
 ) {
     box-sizing: border-box;
     width: var(--crescendo-column);
