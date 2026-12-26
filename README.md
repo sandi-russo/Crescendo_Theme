@@ -5,7 +5,7 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.9`
+- Tema: **Crescendo Gutenberg** `0.8.10`
 - Plugin: **Crescendo Core** `0.9.10`
 - WordPress 6.6+ · PHP 8.2+
 
@@ -156,7 +156,8 @@ citazioni. Larghezza massima **1100 px** per testo, sezioni e navbar (`contentSi
 `wideSize` e `nav-width` in `theme.json`); in `crescendo.css` una sola
 regola condivisa su token `--crescendo-site-width`, `--crescendo-gutter`,
 `--crescendo-column` e `--crescendo-side` allinea ogni sezione senza
-doppie spaziature.
+doppie spaziature. Stesso banner editoriale (480 px) e stessa griglia su
+eventi, partnership e podcast: solo gli eventi aggiungono la sidebar.
 
 ---
 

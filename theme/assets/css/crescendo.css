@@ -30,6 +30,9 @@ textarea:focus:not(:focus-visible),
     --crescendo-gutter: var(--wp--preset--spacing--40);
     --crescendo-column: min(var(--crescendo-site-width), calc(100% - 2 * var(--crescendo-gutter)));
     --crescendo-side: 23.75rem;
+    --crescendo-banner-height: clamp(220px, 40vw, 480px);
+    --crescendo-banner-gap: var(--wp--preset--spacing--50);
+    --crescendo-banner-overlap: 190px;
 }
 
 /* Dentro una colonna già centrata il margine laterale è già stato applicato
@@ -95,6 +98,32 @@ body:not(.home) .wp-block-post-content *,
 .crescendo-evento-main *,
 .crescendo-evento-side * {
     --crescendo-column: min(var(--crescendo-site-width), 100%);
+}
+
+
+/* Banner editoriale identico su evento, partnership, podcast e team:
+   stessa sovrapposizione, stessa altezza, stesso stacco dal contenuto. */
+:is(.single-evento, .single-partnership, .crescendo-podcast-page, .crescendo-team-page) .crescendo-galleria {
+    position: relative;
+    z-index: 1;
+    margin-block-start: calc(-1 * var(--crescendo-banner-overlap)) !important;
+    margin-block-end: var(--crescendo-banner-gap) !important;
+    border-radius: var(--wp--custom--event-radius-lg);
+}
+
+:is(.single-evento, .single-partnership, .crescendo-podcast-page, .crescendo-team-page) .crescendo-galleria__track {
+    width: 100%;
+    height: var(--crescendo-banner-height);
+    max-height: none;
+    aspect-ratio: auto;
+}
+
+@media (max-width: 60rem) {
+    :is(.single-evento, .single-partnership, .crescendo-podcast-page, .crescendo-team-page) {
+        --crescendo-banner-overlap: 90px;
+        --crescendo-banner-gap: var(--wp--preset--spacing--40);
+        --crescendo-banner-height: 220px;
+    }
 }
 
 /* Un'unica regola per la colonna di contenuto: nessun subscription è più
@@ -1047,10 +1076,6 @@ body.home .wp-site-blocks > main {
 
 .crescendo-indice__track {}
 
-.crescendo-indice__title,
-.crescendo-indice__nav {
-    padding-inline: var(--wp--preset--spacing--50);
-}
 
 .crescendo-indice__desc {
     margin: 0 auto var(--wp--preset--spacing--50);
@@ -6674,9 +6699,9 @@ img {
 /* ---------------------------------------------------------------- *
  * Eventi: spazi più stretti tra galleria, dati, invito e testo.
  * ---------------------------------------------------------------- */
-.single-evento main.wp-block-group > * + *,
-.crescendo-pagina-madre main.wp-block-group > * + *,
-.crescendo-pagina-madre .entry-content > * + * {
+.single-evento main.wp-block-group > * + *:not(.crescendo-evento-layout),
+.crescendo-pagina-madre main.wp-block-group > * + *:not(.crescendo-evento-layout),
+.crescendo-pagina-madre .entry-content > * + *:not(.crescendo-evento-layout) {
     margin-block-start: var(--wp--preset--spacing--30);
 }
 
@@ -6914,17 +6939,6 @@ body:is(.single-evento, .single-partnership) {
     min-height: 2.6rem;
 }
 
-/* 2. Banner: una sola foto, 1100×440 circa. */
-.crescendo-galleria--banner {
-    border-radius: var(--wp--custom--event-radius-lg);
-}
-
-.crescendo-galleria--banner .crescendo-galleria__track {
-    aspect-ratio: auto;
-    height: clamp(220px, 36.66vw, 440px);
-    max-height: none;
-}
-
 .crescendo-galleria__img {
     color: transparent;
 }
@@ -6936,7 +6950,13 @@ body:is(.single-evento, .single-partnership) {
     grid-template-columns: minmax(0, 1fr) var(--crescendo-side);
     gap: var(--wp--preset--spacing--50);
     align-items: start;
-    padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--50);
+    margin-block-start: 0;
+    padding-block: 0 var(--wp--preset--spacing--50);
+}
+
+/* Senza sidebar (partnership) la colonna occupa tutta la larghezza. */
+.crescendo-evento-layout:not(:has(.crescendo-evento-side)) {
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .crescendo-evento-main {
@@ -7028,6 +7048,7 @@ body:is(.single-evento, .single-partnership) {
     top: 96px;
     align-self: start;
     min-width: 0;
+    margin-block-start: 0;
 }
 
 .admin-bar .crescendo-evento-side {
@@ -7477,7 +7498,7 @@ body:is(.single-evento, .single-partnership) {
         display: flex;
         flex-direction: column;
         gap: var(--wp--preset--spacing--50);
-        padding-block: var(--wp--preset--spacing--50);
+        padding-block: 0 var(--wp--preset--spacing--50);
     }
 
     .crescendo-evento-main {
@@ -7498,10 +7519,6 @@ body:is(.single-evento, .single-partnership) {
 @media (max-width: 60rem) {
     :is(.single-evento, .single-partnership) .crescendo-testata--editoriale {
         padding-block: 36px 120px;
-    }
-
-    :is(.single-evento, .single-partnership) .crescendo-galleria--banner {
-        margin-top: -90px;
     }
 
     :is(.single-evento, .single-partnership) .crescendo-testata--editoriale .crescendo-testata__inner {
@@ -7543,12 +7560,6 @@ body:is(.single-evento, .single-partnership) {
 @media (max-width: 48rem) {
     .crescendo-calendario__cell {
         height: 2.5rem;
-    }
-
-    .crescendo-galleria--banner .crescendo-galleria__track {
-        aspect-ratio: auto;
-        height: 220px;
-        max-height: none;
     }
 
     .crescendo-evento-layout {
@@ -7657,17 +7668,6 @@ body:is(.single-evento, .single-partnership) {
 .crescendo-principali__arrow:disabled {
     opacity: 0.35;
     pointer-events: none;
-}
-
-/* L'hero deve poter salire sopra la banda anche con la regola "testata + *". */
-:is(.single-evento, .single-partnership) .crescendo-testata--editoriale + .crescendo-galleria--banner {
-    margin-block-start: -190px !important;
-}
-
-@media (max-width: 60rem) {
-    :is(.single-evento, .single-partnership) .crescendo-testata--editoriale + .crescendo-galleria--banner {
-        margin-block-start: -90px !important;
-    }
 }
 
 /* Testata blu sulle pagine che prima usavano il giallo. */
@@ -7849,25 +7849,11 @@ body:is(.single-evento, .single-partnership) {
  * Podcast — hero a incastro, presentazione e contenitore nero
  * ---------------------------------------------------------------- */
 
-/* 1. Stessa intestazione dell'evento: banda alta e foto 1100×440. */
+/* 1. Stessa intestazione dell'evento: banda alta e banner a innesto. */
 .crescendo-podcast-page .crescendo-testata--navy {
     padding-block: 48px 220px;
 }
 
-.crescendo-podcast-page .crescendo-galleria {
-    position: relative;
-    z-index: 1;
-    margin-block-start: -190px !important;
-    margin-block-end: 40px !important;
-    border-radius: var(--wp--custom--event-radius-lg);
-}
-
-.crescendo-podcast-page .crescendo-galleria__track {
-    width: 100%;
-    height: clamp(220px, 36.66vw, 440px);
-    max-height: none;
-    aspect-ratio: auto;
-}
 
 /* 2. Presentazione su crema, prima del contenitore scuro. */
 .crescendo-podcast {
@@ -8026,15 +8012,6 @@ body:is(.single-evento, .single-partnership) {
 @media (max-width: 47.99rem) {
     .crescendo-podcast-page .crescendo-testata--navy {
         padding-block: 36px 120px;
-    }
-
-    .crescendo-podcast-page .crescendo-galleria {
-        margin-block-start: -90px !important;
-        margin-block-end: 32px !important;
-    }
-
-    .crescendo-podcast-page .crescendo-galleria__track {
-        height: 220px;
     }
 
     .crescendo-podcast__intro {
@@ -8441,20 +8418,6 @@ body:is(.single-evento, .single-partnership) {
     margin-block-end: 0 !important;
 }
 
-.crescendo-team-page .crescendo-galleria {
-    position: relative;
-    z-index: 1;
-    margin-block-start: -190px !important;
-    margin-block-end: 40px !important;
-    border-radius: var(--wp--custom--event-radius-lg);
-}
-
-.crescendo-team-page .crescendo-galleria__track {
-    width: 100%;
-    height: clamp(220px, 36.66vw, 440px);
-    max-height: none;
-    aspect-ratio: auto;
-}
 
 /* 2. Le schede dei membri sono uniformi in ogni pagina: vedi il blocco Team. */
 
