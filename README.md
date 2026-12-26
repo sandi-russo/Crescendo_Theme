@@ -5,7 +5,7 @@ blocchi di WordPress (Full Site Editing): un tema a blocchi e un plugin con i
 blocchi nativi del progetto.
 
 - Sito: <https://www.crescendoincubatore.com>
-- Tema: **Crescendo Gutenberg** `0.8.7`
+- Tema: **Crescendo Gutenberg** `0.8.8`
 - Plugin: **Crescendo Core** `0.9.9`
 - WordPress 6.6+ · PHP 8.2+
 
@@ -152,7 +152,8 @@ I token sono in `theme/theme.json`: nel CSS si usano solo come
 | `event-navy` · `event-crimson` · `event-muted` | `#0D1B4C` · `#A61C1C` · `#4A5568` | testi delle schede evento |
 
 Font: **Anton** per i titoli, **Poppins** per il testo, **EB Garamond** per le
-citazioni. Contenuto largo **1200 px**.
+citazioni. Larghezza massima **1100 px** per testo, sezioni e navbar (`contentSize`,
+`wideSize` e `nav-width` in `theme.json`).
 
 ---
 

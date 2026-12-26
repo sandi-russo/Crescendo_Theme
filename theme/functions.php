@@ -69,7 +69,7 @@ add_filter(
 
 		if ( 'evento' === $post->post_type ) {
 			$settings['styles'][] = array(
-				'css' => '.editor-styles-wrapper .is-root-container .crescendo-pagina__testo{max-width:75rem}',
+				'css' => '.editor-styles-wrapper .is-root-container .crescendo-pagina__testo{max-width:var(--wp--style--global--wide-size, 68.75rem)}',
 			);
 
 			return $settings;
@@ -84,7 +84,7 @@ add_filter(
 		}
 
 		$settings['styles'][] = array(
-			'css' => '.editor-styles-wrapper .is-root-container .crescendo-pagina__testo{max-width:75rem}.editor-styles-wrapper .is-root-container .crescendo-pagina__testo p{max-width:none;text-align:justify!important;hyphens:auto;-webkit-hyphens:auto}',
+			'css' => '.editor-styles-wrapper .is-root-container .crescendo-pagina__testo{max-width:var(--wp--style--global--wide-size, 68.75rem)}.editor-styles-wrapper .is-root-container .crescendo-pagina__testo p{max-width:none;text-align:justify!important;hyphens:auto;-webkit-hyphens:auto}',
 		);
 
 		return $settings;
